@@ -1,0 +1,84 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Products - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Products{% endblock %}
+{% block nav_products %}active{% endblock %}
+
+{% block content %}
+
+<div class="admin-filter-bar">
+    <input type="text" class="admin-input" id="productSearch"
+        placeholder="Search products..."
+        style="width:240px"
+        oninput="AdminProducts.search()">
+    <select class="admin-input admin-select" id="productGenderFilter" style="width:130px" onchange="AdminProducts.applyFilters()">
+        <option value="">All Genders</option>
+        <option value="men">Men</option>
+        <option value="women">Women</option>
+        <option value="kids">Kids</option>
+    </select>
+    <select class="admin-input admin-select" id="productStatusFilter" style="width:130px" onchange="AdminProducts.applyFilters()">
+        <option value="">All Status</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+    </select>
+    <div class="ms-auto">
+        <a href="/admin-panel/products/add/" class="admin-btn admin-btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add Product
+        </a>
+    </div>
+</div>
+
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-bag"></i>
+            All Products
+            <span class="nav-count ms-2" id="productTotalCount">-</span>
+        </div>
+        <div class="admin-table-actions">
+            <button class="admin-btn admin-btn-outline admin-btn-sm">
+                <i class="bi bi-download me-1"></i>Export
+            </button>
+        </div>
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Gender</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productsTableBody">
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading products...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-pagination">
+        <span class="admin-page-info" id="productPageInfo">Showing 0 products</span>
+        <div class="admin-page-btns" id="productPageBtns"></div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => AdminProducts.init());
+</script>
+{% endblock %}

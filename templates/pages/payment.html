@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/payment.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+    <div class="container">
+        <div class="payment-page-wrapper">
+
+            <!-- Order Placed Banner -->
+            <div class="order-placed-banner">
+                <div class="order-placed-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div>
+                    <h5>Order Placed Successfully!</h5>
+                    <p>
+                        Order <strong id="payOrderNumber">#SFXXXXXXXX</strong>
+                        - Complete payment to confirm
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- LEFT: Payment Options -->
+                <div class="col-lg-7">
+                    <div class="payment-card">
+                        <h5 class="payment-card-title">
+                            <i class="bi bi-phone me-2"></i>
+                            Pay via UPI
+                        </h5>
+                        <p class="payment-card-subtitle">
+                            Send payment to complete your order
+                        </p>
+
+                        <!-- Amount -->
+                        <div class="payment-amount-display">
+                            <span class="amount-label">
+                                Total Amount to Pay
+                            </span>
+                            <span class="amount-value" id="payAmount">
+                                ₹0
+                            </span>
+                        </div>
+
+                        <!-- UPI Tabs -->
+                        <div class="upi-method-tabs">
+                            <button class="upi-tab active"
+                                onclick="PaymentPage.switchUPITab('qr', this)">
+                                <i class="bi bi-qr-code me-2"></i>
+                                Scan QR Code
+                            </button>
+                            <button class="upi-tab"
+                                onclick="PaymentPage.switchUPITab('id', this)">
+                                <i class="bi bi-phone me-2"></i>
+                                Pay via UPI ID
+                            </button>
+                        </div>
+
+                        <!-- QR Code Section -->
+                        <div class="upi-section" id="qrSection">
+                            <div class="qr-wrapper">
+                                <div class="qr-container">
+                                    <div id="qrLoading" style="width:240px;height:240px;
+                                        background:#f5f5f5;border-radius:12px;
+                                        display:flex;align-items:center;justify-content:center;
+                                        flex-direction:column;gap:10px;color:#999">
+                                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                                        <span style="font-size:0.8rem">Loading QR...</span>
+                                    </div>
+                                    <canvas id="upiQRCode" style="display:none"></canvas>
+                                </div>
+                                <div class="qr-info">
+                                    <p class="qr-scan-text">
+                                        <i class="bi bi-phone me-1"></i>
+                                        Scan with any UPI app
+                                    </p>
+                                    <div class="upi-apps-row">
+                                        <span class="upi-app-chip">GPay</span>
+                                        <span class="upi-app-chip">PhonePe</span>
+                                        <span class="upi-app-chip">Paytm</span>
+                                        <span class="upi-app-chip">BHIM</span>
+                                    </div>
+                                    <a class="upi-deep-link sf-btn-primary mt-3"
+                                        id="upiDeepLink"
+                                        href="#">
+                                        <i class="bi bi-phone me-2"></i>
+                                        Open UPI App
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPI ID Section -->
+                        <div class="upi-section d-none" id="upiIdSection">
+                            <div class="upi-id-display">
+                                <div class="upi-id-label">
+                                    Pay to UPI ID:
+                                </div>
+                                <div class="upi-id-value-row">
+                                    <span class="upi-id-value"
+                                        id="displayUpiId">
+                                        7842747299-2@ybl
+                                    </span>
+                                    <button class="copy-upi-btn"
+                                        onclick="PaymentPage.copyUPIId()">
+                                        <i class="bi bi-copy me-1"></i>
+                                        Copy
+                                    </button>
+                                </div>
+                                <div class="upi-id-payee">
+                                    <span>Payee Name:</span>
+                                    <strong>Sree Fashions</strong>
+                                </div>
+                            </div>
+
+                            <div class="upi-steps">
+                                <h6 class="steps-title">
+                                    How to pay via UPI ID:
+                                </h6>
+                                <ol class="steps-list">
+                                    <li>Open your UPI app
+                                        (GPay / PhonePe / Paytm)</li>
+                                    <li>Go to "Send Money" or "Pay"</li>
+                                    <li>Enter UPI ID:
+                                        <strong>7842747299-2@ybl</strong>
+                                    </li>
+                                    <li>Enter amount:
+                                        <strong id="upiStepAmount">₹0</strong>
+                                    </li>
+                                    <li>Complete payment & note UTR number</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Payment Proof Submission -->
+                        <div class="payment-proof-section">
+                            <h6 class="proof-title">
+                                <i class="bi bi-upload me-2"></i>
+                                Submit Payment Proof
+                            </h6>
+                            <p class="proof-subtitle">
+                                After completing payment, enter
+                                UTR number and upload screenshot
+                            </p>
+
+                            <div class="proof-form">
+                                <div class="proof-field">
+                                    <label class="form-label-sf">
+                                        UTR / Transaction Number *
+                                    </label>
+                                    <input type="text"
+                                        id="utrInput"
+                                        class="input-sf"
+                                        placeholder="Enter 12-digit UTR number">
+                                    <small class="field-hint">
+                                        Find this in your UPI app's
+                                        transaction history
+                                    </small>
+                                </div>
+
+                                <div class="proof-field">
+                                    <label class="form-label-sf">
+                                        Payment Screenshot *
+                                    </label>
+                                    <div class="screenshot-upload"
+                                        id="screenshotUpload"
+                                        onclick="document.getElementById(
+                                            'screenshotInput').click()">
+                                        <div class="upload-icon">
+                                            <i class="bi bi-cloud-upload"></i>
+                                        </div>
+                                        <div class="upload-text">
+                                            <strong>
+                                                Click to upload screenshot
+                                            </strong>
+                                            <span>
+                                                PNG, JPG or JPEG (max 5MB)
+                                            </span>
+                                        </div>
+                                        <input type="file"
+                                            id="screenshotInput"
+                                            accept="image/*"
+                                            style="display:none"
+                                            onchange="PaymentPage
+                                                .previewScreenshot(this)">
+                                    </div>
+                                    <div class="screenshot-preview d-none"
+                                        id="screenshotPreview">
+                                        <img id="screenshotImg" src="" alt="">
+                                        <button class="remove-screenshot-btn"
+                                            onclick="PaymentPage
+                                                .removeScreenshot()">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="proof-field">
+                                    <label class="form-label-sf">
+                                        UPI App Used
+                                    </label>
+                                    <select id="paymentAppSelect"
+                                        class="input-sf">
+                                        <option value="">Select app</option>
+                                        <option value="gpay">
+                                            Google Pay
+                                        </option>
+                                        <option value="phonepe">
+                                            PhonePe
+                                        </option>
+                                        <option value="paytm">Paytm</option>
+                                        <option value="bhim">BHIM</option>
+                                        <option value="amazonpay">
+                                            Amazon Pay
+                                        </option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="proof-field">
+                                    <label class="form-label-sf">
+                                        Your UPI ID (Optional)
+                                    </label>
+                                    <input type="text"
+                                        id="customerUpiId"
+                                        class="input-sf"
+                                        placeholder="yourname@upi">
+                                </div>
+
+                                <button class="submit-payment-btn"
+                                    id="submitPaymentBtn"
+                                    onclick="PaymentPage.submitPayment()">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Submit Payment Proof
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Order Details -->
+                <div class="col-lg-5">
+
+                    <!-- Order Info -->
+                    <div class="payment-order-card">
+                        <h6 class="payment-order-title">
+                            Order Details
+                        </h6>
+                        <div class="payment-order-info">
+                            <div class="order-info-row">
+                                <span>Order Number</span>
+                                <strong id="payOrderNum2">-</strong>
+                            </div>
+                            <div class="order-info-row">
+                                <span>Order Date</span>
+                                <span id="payOrderDate">-</span>
+                            </div>
+                            <div class="order-info-row">
+                                <span>Payment Status</span>
+                                <span class="status-pending"
+                                    id="payStatus">
+                                    Pending
+                                </span>
+                            </div>
+                            <div class="order-info-row order-total-row">
+                                <span>Amount to Pay</span>
+                                <strong id="payTotalAmount">₹0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Note -->
+                    <div class="payment-note-card">
+                        <h6>
+                            <i class="bi bi-info-circle me-2"></i>
+                            Important Note
+                        </h6>
+                        <ul>
+                            <li>
+                                Order will be confirmed after
+                                payment verification
+                            </li>
+                            <li>Verification takes upto 24 hours</li>
+                            <li>
+                                You'll receive email confirmation
+                                once verified
+                            </li>
+                            <li>
+                                Keep UTR number for your records
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Need Help -->
+                    <div class="payment-help-card">
+                        <i class="bi bi-headset"></i>
+                        <div>
+                            <strong>Need Help?</strong>
+                            <p>Contact us at sreefashions@gmail.com</p>
+                            <p>or WhatsApp: +91 7842747299</p>
+                        </div>
+                    </div>
+
+                    <!-- Go to Orders -->
+                    <a href="/orders/" class="view-orders-link">
+                        <i class="bi bi-bag-check me-2"></i>
+                        View My Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/payment_page.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Return Policy - Sree Fashions{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <h1 class="shop-page-title">Return & Refund Policy</h1>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container" style="max-width:800px">
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-arrow-return-left"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">7-Day Returns</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">Easy returns within 7 days of delivery</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">Full Refund</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">100% refund for eligible returns</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-clock"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">5-7 Days Processing</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">Refunds processed in 5-7 business days</p>
+            </div>
+        </div>
+
+        <div style="font-size:0.9rem;color:var(--sf-text-secondary);line-height:1.9">
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">Return Eligibility</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>Item must be returned within 7 days of delivery</li>
+                <li>Item must be unused, unwashed, and undamaged</li>
+                <li>Original tags must be intact</li>
+                <li>Original packaging must be preserved</li>
+                <li>Proof of purchase (order number) required</li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">Non-Returnable Items</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>Innerwear and undergarments</li>
+                <li>Items on sale or purchased with special discounts</li>
+                <li>Items damaged due to customer misuse</li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">How to Return</h4>
+            <ol style="padding-left:20px;margin-bottom:20px">
+                <li>Contact us at sreefashions@gmail.com with your order number</li>
+                <li>Our team will verify eligibility within 24 hours</li>
+                <li>Ship the item to our address (we'll provide it)</li>
+                <li>Refund will be processed within 5-7 days after receiving the item</li>
+            </ol>
+
+            <div style="background:#fef9ec;border:1px solid #fde68a;border-radius:12px;padding:16px;margin-top:20px">
+                <strong style="color:#92400e">Need Help?</strong>
+                <p style="color:#b45309;font-size:0.85rem;margin:6px 0 0">
+                    Contact us at sreefashions@gmail.com or WhatsApp +91 7842747299
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

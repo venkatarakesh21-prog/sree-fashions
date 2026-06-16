@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Details - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/product_detail.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="product-detail-page" id="productDetailPage">
+
+    <!-- Breadcrumb -->
+    <div class="product-breadcrumb-bar">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb sf-breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="/">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="/shop/" id="pdBreadcrumbCategory">Shop</a>
+                    </li>
+                    <li class="breadcrumb-item active" id="pdBreadcrumbProduct">
+                        Product
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Loading State -->
+        <div class="pd-loading" id="pdLoading">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="skeleton" style="aspect-ratio:1;border-radius:16px"></div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="skeleton skeleton-text" style="width:60%;height:20px"></div>
+                    <div class="skeleton skeleton-text mt-3" style="height:36px"></div>
+                    <div class="skeleton skeleton-text mt-2" style="width:40%"></div>
+                    <div class="skeleton mt-4" style="height:60px;border-radius:12px"></div>
+                    <div class="skeleton mt-3" style="height:48px;border-radius:999px"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Content -->
+        <div class="pd-content d-none" id="pdContent">
+            <div class="row g-5">
+
+                <!-- LEFT: Images -->
+                <div class="col-lg-6">
+                    <div class="pd-image-section">
+
+                        <!-- Main Image -->
+                        <div class="pd-main-image" id="pdMainImage">
+                            <div class="pd-image-placeholder">
+                                <i class="bi bi-image"></i>
+                            </div>
+                            <!-- Badges -->
+                            <div class="pd-image-badges" id="pdImageBadges"></div>
+                            <!-- Zoom hint -->
+                            <div class="pd-zoom-hint">
+                                <i class="bi bi-zoom-in"></i>
+                                Click to zoom
+                            </div>
+                        </div>
+
+                        <!-- Thumbnails -->
+                        <div class="pd-thumbnails" id="pdThumbnails"></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Product Info -->
+                <div class="col-lg-6">
+                    <div class="pd-info-section">
+
+                        <!-- Category & Brand -->
+                        <div class="pd-meta">
+                            <span class="pd-category" id="pdCategory"></span>
+                            <span class="pd-brand" id="pdBrand"></span>
+                        </div>
+
+                        <!-- Product Name -->
+                        <h1 class="pd-title" id="pdTitle">Loading...</h1>
+
+                        <!-- Rating -->
+                        <div class="pd-rating-row" id="pdRatingRow">
+                            <div class="stars" id="pdStars"></div>
+                            <span class="pd-rating-num" id="pdRatingNum"></span>
+                            <a href="#pdReviews" class="pd-review-count"
+                                id="pdReviewCount">
+                            </a>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="pd-price-section">
+                            <div class="pd-price-row">
+                                <span class="pd-current-price"
+                                    id="pdCurrentPrice">₹0</span>
+                                <span class="pd-original-price d-none"
+                                    id="pdOriginalPrice"></span>
+                                <span class="pd-discount-badge d-none"
+                                    id="pdDiscountBadge"></span>
+                            </div>
+                            <p class="pd-tax-note">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Inclusive of all taxes
+                            </p>
+                        </div>
+
+                        <!-- Stock Status -->
+                        <div class="pd-stock-status" id="pdStockStatus"></div>
+
+                        <!-- Short Description -->
+                        <p class="pd-short-desc" id="pdShortDesc"></p>
+
+                        <!-- Color Selection -->
+                        <div class="pd-variant-section d-none" id="pdColorSection">
+                            <div class="pd-variant-label">
+                                <span>Color:</span>
+                                <strong id="selectedColorName">Select Color</strong>
+                            </div>
+                            <div class="pd-color-options" id="pdColorOptions"></div>
+                        </div>
+
+                        <!-- Size Selection -->
+                        <div class="pd-variant-section d-none" id="pdSizeSection">
+                            <div class="pd-variant-label">
+                                <span>Size:</span>
+                                <strong id="selectedSizeName">Select Size</strong>
+                            </div>
+                            <div class="pd-size-options" id="pdSizeOptions"></div>
+                            <button class="size-guide-btn" id="sizeGuideBtn">
+                                <i class="bi bi-rulers me-1"></i>
+                                Size Guide
+                            </button>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="pd-quantity-section">
+                            <div class="pd-variant-label">
+                                <span>Quantity:</span>
+                            </div>
+                            <div class="pd-qty-control">
+                                <button class="pd-qty-btn" id="pdQtyMinus"
+                                    onclick="ProductDetail.changeQty(-1)">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <input type="number"
+                                    id="pdQtyInput"
+                                    value="1"
+                                    min="1"
+                                    max="10"
+                                    class="pd-qty-input"
+                                    readonly>
+                                <button class="pd-qty-btn" id="pdQtyPlus"
+                                    onclick="ProductDetail.changeQty(1)">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pd-action-buttons">
+                            <button class="pd-add-cart-btn"
+                                id="pdAddCartBtn"
+                                onclick="ProductDetail.addToCart()">
+                                <i class="bi bi-bag-plus me-2"></i>
+                                Add to Cart
+                            </button>
+                            <button class="pd-wishlist-btn"
+                                id="pdWishlistBtn"
+                                onclick="ProductDetail.toggleWishlist()">
+                                <i class="bi bi-heart" id="pdWishlistIcon"></i>
+                            </button>
+                        </div>
+
+                        <!-- Buy Now -->
+                        <button class="pd-buy-now-btn"
+                            id="pdBuyNowBtn"
+                            onclick="ProductDetail.buyNow()">
+                            <i class="bi bi-lightning me-2"></i>
+                            Buy Now
+                        </button>
+
+                        <!-- Delivery Info -->
+                        <div class="pd-delivery-info">
+                            <div class="delivery-item">
+                                <i class="bi bi-truck"></i>
+                                <div>
+                                    <strong>Free Delivery</strong>
+                                    <span>On orders above ₹999</span>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <i class="bi bi-arrow-return-left"></i>
+                                <div>
+                                    <strong>7-Day Returns</strong>
+                                    <span>Easy return policy</span>
+                                </div>
+                            </div>
+                            <div class="delivery-item">
+                                <i class="bi bi-shield-check"></i>
+                                <div>
+                                    <strong>100% Authentic</strong>
+                                    <span>Quality guaranteed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Share -->
+                        <div class="pd-share-section">
+                            <span class="share-label">Share:</span>
+                            <div class="share-buttons">
+                                <button class="share-btn"
+                                    onclick="ProductDetail.share('whatsapp')"
+                                    title="Share on WhatsApp">
+                                    <i class="bi bi-whatsapp"></i>
+                                </button>
+                                <button class="share-btn"
+                                    onclick="ProductDetail.share('facebook')"
+                                    title="Share on Facebook">
+                                    <i class="bi bi-facebook"></i>
+                                </button>
+                                <button class="share-btn"
+                                    onclick="ProductDetail.share('twitter')"
+                                    title="Share on Twitter">
+                                    <i class="bi bi-twitter-x"></i>
+                                </button>
+                                <button class="share-btn"
+                                    onclick="ProductDetail.copyLink()"
+                                    title="Copy Link">
+                                    <i class="bi bi-link-45deg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details Tabs -->
+            <div class="pd-tabs-section mt-5">
+                <div class="pd-tabs">
+                    <button class="pd-tab active"
+                        data-tab="description"
+                        onclick="ProductDetail.switchTab('description', this)">
+                        Description
+                    </button>
+                    <button class="pd-tab"
+                        data-tab="details"
+                        onclick="ProductDetail.switchTab('details', this)">
+                        Product Details
+                    </button>
+                    <button class="pd-tab"
+                        data-tab="reviews"
+                        onclick="ProductDetail.switchTab('reviews', this)">
+                        Reviews
+                        <span class="pd-tab-badge" id="reviewTabBadge">0</span>
+                    </button>
+                    <button class="pd-tab"
+                        data-tab="shipping"
+                        onclick="ProductDetail.switchTab('shipping', this)">
+                        Shipping & Returns
+                    </button>
+                </div>
+
+                <!-- Description Tab -->
+                <div class="pd-tab-content active" id="tab-description">
+                    <div class="pd-description" id="pdDescription"></div>
+                </div>
+
+                <!-- Details Tab -->
+                <div class="pd-tab-content d-none" id="tab-details">
+                    <div class="pd-details-table" id="pdDetailsTable"></div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="pd-tab-content d-none" id="tab-reviews">
+                    <div class="reviews-section" id="pdReviews">
+
+                        <!-- Rating Summary -->
+                        <div class="reviews-summary" id="reviewsSummary">
+                            <div class="reviews-loading">
+                                <div class="skeleton skeleton-text"></div>
+                            </div>
+                        </div>
+
+                        <!-- Write Review -->
+                        <div class="write-review-section" id="writeReviewSection">
+                            <h6 class="write-review-title">Write a Review</h6>
+                            <div class="star-rating-input" id="starRatingInput">
+                                <span>Your Rating:</span>
+                                <div class="star-input-group">
+                                    {% for i in "12345" %}
+                                    <button type="button"
+                                        class="star-input-btn"
+                                        data-rating="{{ forloop.counter }}"
+                                        onclick="ProductDetail.setRating({{ forloop.counter }})">
+                                        <i class="bi bi-star"></i>
+                                    </button>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <input type="text"
+                                id="reviewTitle"
+                                placeholder="Review title (optional)"
+                                class="review-input">
+                            <textarea id="reviewComment"
+                                placeholder="Write your review..."
+                                class="review-textarea"
+                                rows="4"></textarea>
+                            <button class="sf-btn-primary"
+                                onclick="ProductDetail.submitReview()">
+                                Submit Review
+                            </button>
+                        </div>
+
+                        <!-- Reviews List -->
+                        <div id="reviewsList"></div>
+                    </div>
+                </div>
+
+                <!-- Shipping Tab -->
+                <div class="pd-tab-content d-none" id="tab-shipping">
+                    <div class="shipping-info">
+                        <div class="shipping-item">
+                            <div class="shipping-item-icon">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div>
+                                <h6>Standard Delivery</h6>
+                                <p>5-7 business days |
+                                    Free on orders above ₹999,
+                                    else ₹99
+                                </p>
+                            </div>
+                        </div>
+                        <div class="shipping-item">
+                            <div class="shipping-item-icon">
+                                <i class="bi bi-arrow-return-left"></i>
+                            </div>
+                            <div>
+                                <h6>Returns</h6>
+                                <p>
+                                    Easy 7-day returns. Item must be
+                                    unused with original tags.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="shipping-item">
+                            <div class="shipping-item-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <div>
+                                <h6>UPI Payment</h6>
+                                <p>
+                                    Pay securely via UPI (GPay, PhonePe,
+                                    Paytm, BHIM) after placing order.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="pd-related-section mt-5">
+                <div class="section-header d-flex align-items-center
+                    justify-content-between">
+                    <div>
+                        <span class="section-badge">Similar Items</span>
+                        <h2 class="section-title mb-0">You May Also Like</h2>
+                    </div>
+                </div>
+                <div class="row g-3 g-md-4" id="relatedProducts"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Zoom Modal -->
+<div class="image-zoom-modal d-none" id="imageZoomModal">
+    <div class="zoom-overlay" onclick="ProductDetail.closeZoom()"></div>
+    <div class="zoom-content">
+        <img id="zoomImage" src="" alt="">
+        <button class="zoom-close" onclick="ProductDetail.closeZoom()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/product_detail.js' %}"></script>
+{% endblock %}

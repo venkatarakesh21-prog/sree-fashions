@@ -1,0 +1,108 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Categories - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Categories{% endblock %}
+{% block nav_categories %}active{% endblock %}
+
+{% block content %}
+
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-grid"></i>All Categories
+        </div>
+        <a href="/admin/products/category/add/" target="_blank"
+            class="admin-btn admin-btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Add Category
+        </a>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Parent</th>
+                    <th>Gender</th>
+                    <th>Products</th>
+                    <th>Featured</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="categoriesTableBody">
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    AdminSidebar.init();
+    const data = await AdminAuth.apiGet('/products/categories/');
+    const tbody = document.getElementById('categoriesTableBody');
+    if (!tbody) return;
+
+    if (!data.success || !data.categories?.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No categories</td></tr>';
+        return;
+    }
+
+    const allCats = [];
+    data.categories.forEach(cat => {
+        allCats.push({...cat, parentName: null});
+        (cat.children || []).forEach(child => {
+            allCats.push({...child, parentName: cat.name});
+        });
+    });
+
+    tbody.innerHTML = allCats.map(cat => `
+        <tr>
+            <td>
+                <div style="font-weight:600;font-size:0.85rem">
+                    ${cat.parentName ? '&nbsp;&nbsp;↳ ' : ''}${cat.name}
+                </div>
+            </td>
+            <td style="font-size:0.8rem;color:var(--admin-text-muted)">
+                ${cat.parentName || '-'}
+            </td>
+            <td>
+                <span class="admin-badge badge-gray" style="text-transform:capitalize">
+                    ${cat.gender}
+                </span>
+            </td>
+            <td style="font-weight:700">${cat.product_count || 0}</td>
+            <td>
+                <span class="admin-badge ${cat.is_featured ? 'badge-warning' : 'badge-gray'}">
+                    ${cat.is_featured ? 'Yes' : 'No'}
+                </span>
+            </td>
+            <td>
+                <span class="admin-badge ${cat.is_active ? 'badge-success' : 'badge-danger'}">
+                    ${cat.is_active ? 'Active' : 'Inactive'}
+                </span>
+            </td>
+            <td>
+                <a href="/shop/?category=${cat.slug}" target="_blank"
+                    class="admin-btn admin-btn-outline admin-btn-sm">
+                    <i class="bi bi-eye"></i>
+                </a>
+                <a href="/admin/products/category/${cat.id}/change/" target="_blank"
+                    class="admin-btn admin-btn-primary admin-btn-sm">
+                    <i class="bi bi-pencil"></i>
+                </a>
+            </td>
+        </tr>
+    `).join('');
+});
+</script>
+{% endblock %}

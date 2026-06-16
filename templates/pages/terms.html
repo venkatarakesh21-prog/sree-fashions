@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms of Service - Sree Fashions{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <h1 class="shop-page-title">Terms of Service</h1>
+        <p style="color:var(--sf-text-muted);font-size:0.85rem;margin-top:4px">
+            Last updated: January 2024
+        </p>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container" style="max-width:800px">
+        <div style="font-size:0.9rem;color:var(--sf-text-secondary);line-height:1.9">
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">1. Acceptance of Terms</h4>
+            <p style="margin-bottom:20px">By using Sree Fashions, you agree to these terms. If you do not agree, please do not use our services.</p>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">2. Orders & Payment</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>Orders are confirmed only after payment verification</li>
+                <li>Payments must be made via UPI to our UPI ID: 7842747299-2@ybl</li>
+                <li>Payment proof (UTR + screenshot) must be submitted within 24 hours</li>
+                <li>Unverified payments after 48 hours will result in order cancellation</li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">3. Shipping & Delivery</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>Delivery within 5-7 business days after confirmation</li>
+                <li>Free shipping on orders above ₹999</li>
+                <li>We are not responsible for delays due to courier partners</li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">4. Returns & Refunds</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>7-day return window from delivery date</li>
+                <li>Items must be unused and in original packaging</li>
+                <li>Refunds processed within 5-7 business days</li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">5. Contact</h4>
+            <p>Email: <a href="mailto:sreefashions@gmail.com" style="color:var(--sf-primary)">sreefashions@gmail.com</a><br>
+            Phone: +91 7842747299</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

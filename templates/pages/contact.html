@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/orders.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <div class="shop-header-content">
+            <div>
+                <h1 class="shop-page-title">Contact Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb sf-breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Contact</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:6px">
+                        Get in Touch
+                    </h4>
+                    <p style="color:var(--sf-text-muted);font-size:0.875rem;margin-bottom:28px">
+                        Have a question? We'd love to hear from you. Send us a message!
+                    </p>
+
+                    <form id="contactForm" onsubmit="ContactPage.submit(event)">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Your Name *</label>
+                                <input type="text" id="contactName" class="input-sf" placeholder="Full name" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Email *</label>
+                                <input type="email" id="contactEmail" class="input-sf" placeholder="your@email.com" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Phone</label>
+                                <input type="tel" id="contactPhone" class="input-sf" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Subject *</label>
+                                <select id="contactSubject" class="input-sf" required>
+                                    <option value="">Select subject</option>
+                                    <option>Order Issue</option>
+                                    <option>Payment Help</option>
+                                    <option>Return/Refund</option>
+                                    <option>Product Inquiry</option>
+                                    <option>General Question</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-sf">Message *</label>
+                                <textarea id="contactMessage" class="input-sf" rows="5" placeholder="Write your message..." required style="resize:vertical"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="sf-btn-primary">
+                                    <i class="bi bi-send me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+                    <h4>Contact Information</h4>
+                    <p>Reach out to us through any of these channels.</p>
+
+                    <div class="contact-info-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <span>Hyderabad, Telangana, India</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="bi bi-telephone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <span>+91 7842747299</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <span>sreefashions@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="bi bi-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <span>+91 7842747299</span>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="bi bi-clock"></i>
+                        <div>
+                            <strong>Business Hours</strong>
+                            <span>Mon - Sat: 9AM - 9PM IST</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const ContactPage = {
+    async submit(event) {
+        event.preventDefault();
+        SFApp.showToast('Message sent successfully! We will get back to you soon.', 'success');
+        document.getElementById('contactForm').reset();
+    }
+};
+</script>
+{% endblock %}

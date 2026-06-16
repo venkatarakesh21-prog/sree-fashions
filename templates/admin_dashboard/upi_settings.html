@@ -1,0 +1,221 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}UPI Settings - Sree Fashions Admin{% endblock %}
+{% block page_title %}UPI Payment Settings{% endblock %}
+{% block nav_upi %}active{% endblock %}
+
+{% block content %}
+
+<!-- Current Active UPI Card -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="admin-card" style="border-left:4px solid var(--admin-success)">
+            <div class="admin-card-title">
+                <span>
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    Active UPI ID
+                </span>
+                <button class="admin-btn admin-btn-primary admin-btn-sm"
+                    onclick="UPISettings.showAddModal()">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Add New UPI
+                </button>
+            </div>
+
+            <div id="activeUPICard">
+                <div class="text-center py-5">
+                    <div class="spinner-border spinner-border-sm me-2"></div>
+                    Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="admin-card" style="background:linear-gradient(135deg, #fef9ec 0%, #fef3c7 100%)">
+            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;
+                letter-spacing:2px;color:#92400e;margin-bottom:8px">
+                💡 Quick Tips
+            </div>
+            <h6 style="font-weight:700;color:#92400e;margin-bottom:12px">
+                Managing UPI IDs
+            </h6>
+            <ul style="font-size:0.82rem;color:#78350f;
+                line-height:1.7;padding-left:18px;margin:0">
+                <li>Only ONE UPI ID can be active at a time</li>
+                <li>New payments use the active UPI ID</li>
+                <li>Old payments keep their original UPI ID</li>
+                <li>You can upload custom QR codes</li>
+                <li>Click "Set Active" to switch UPI IDs</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- All UPI IDs Table -->
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-list-ul"></i>
+            All UPI IDs
+            <span class="nav-count ms-2" id="upiTotalCount">-</span>
+        </div>
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>UPI ID</th>
+                    <th>Payee Name</th>
+                    <th>Custom QR</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="upiTableBody">
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading UPI IDs...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add/Edit UPI Modal -->
+<div class="modal fade" id="upiModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="border-radius:16px;border:none">
+            <div class="modal-header" style="border-bottom:1px solid var(--admin-border)">
+                <h5 class="modal-title" id="upiModalTitle">
+                    <i class="bi bi-phone me-2"></i>
+                    Add New UPI ID
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="upiEditId">
+
+                <div class="admin-alert admin-alert-warning mb-3"
+                    style="font-size:0.82rem">
+                    <i class="bi bi-info-circle"></i>
+                    <div>
+                        <strong>Note:</strong> Making this UPI active will
+                        deactivate the current active UPI ID.
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="admin-label">
+                            UPI ID <span style="color:var(--admin-danger)">*</span>
+                        </label>
+                        <input type="text"
+                            id="upiIdInput"
+                            class="admin-input"
+                            placeholder="yourname@bank"
+                            style="font-family:monospace">
+                        <small style="font-size:0.72rem;color:var(--admin-text-muted)">
+                            Example: 7842747299-2@ybl, name@paytm
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="admin-label">
+                            Payee Name <span style="color:var(--admin-danger)">*</span>
+                        </label>
+                        <input type="text"
+                            id="payeeNameInput"
+                            class="admin-input"
+                            placeholder="Sree Fashions"
+                            value="Sree Fashions">
+                        <small style="font-size:0.72rem;color:var(--admin-text-muted)">
+                            Name shown in customer's UPI app
+                        </small>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="admin-label">
+                            Custom QR Code Image (Optional)
+                        </label>
+                        <div class="image-upload-box"
+                            onclick="document.getElementById('qrImageInput').click()">
+                            <i class="bi bi-cloud-upload"></i>
+                            <p><strong>Click to upload custom QR code</strong></p>
+                            <p>PNG, JPG (max 5MB) - Leave empty to auto-generate</p>
+                            <input type="file"
+                                id="qrImageInput"
+                                accept="image/*"
+                                style="display:none"
+                                onchange="UPISettings.previewQR(this)">
+                        </div>
+                        <div id="qrPreviewArea" class="mt-3 text-center" style="display:none">
+                            <img id="qrPreviewImg"
+                                src=""
+                                style="max-width:200px;border:2px solid var(--admin-border);
+                                border-radius:12px;padding:8px;background:white">
+                            <div class="mt-2">
+                                <button type="button"
+                                    class="admin-btn admin-btn-danger admin-btn-sm"
+                                    onclick="UPISettings.removeQRPreview()">
+                                    <i class="bi bi-trash me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="admin-label">Notes (Internal)</label>
+                        <textarea id="upiNotes"
+                            class="admin-input"
+                            rows="2"
+                            placeholder="Add notes for your reference..."></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="d-flex align-items-center gap-2"
+                            style="cursor:pointer;padding:12px;background:var(--admin-bg);
+                            border-radius:8px;border:1px solid var(--admin-border)">
+                            <input type="checkbox"
+                                id="isActiveCheckbox"
+                                checked
+                                style="width:18px;height:18px;
+                                accent-color:var(--admin-primary)">
+                            <div>
+                                <strong style="font-size:0.9rem;color:var(--admin-primary)">
+                                    Set as Active UPI ID
+                                </strong>
+                                <div style="font-size:0.78rem;
+                                    color:var(--admin-text-muted)">
+                                    All new payments will use this UPI ID
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="admin-btn admin-btn-outline" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+                <button class="admin-btn admin-btn-primary" onclick="UPISettings.save()">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Save UPI Settings
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => UPISettings.init());
+</script>
+{% endblock %}

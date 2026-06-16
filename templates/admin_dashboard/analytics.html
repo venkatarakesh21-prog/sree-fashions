@@ -1,0 +1,200 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Analytics - Sree Fashions Admin{% endblock %}
+{% block page_title %}Analytics & Reports{% endblock %}
+{% block nav_analytics %}active{% endblock %}
+
+{% block content %}
+
+<!-- Stats Cards -->
+<div class="quick-stats-row" id="analyticsStats">
+    <div class="admin-stat-card" style="--card-color:#3b82f6">
+        <div class="stat-card-header">
+            <div class="stat-card-icon" style="background:#dbeafe;color:#2563eb">
+                <i class="bi bi-currency-rupee"></i>
+            </div>
+        </div>
+        <div class="stat-card-value" id="aMonthRevenue">₹0</div>
+        <div class="stat-card-label">This Month Revenue</div>
+    </div>
+    <div class="admin-stat-card" style="--card-color:#10b981">
+        <div class="stat-card-header">
+            <div class="stat-card-icon" style="background:#d1fae5;color:#059669">
+                <i class="bi bi-bag-check"></i>
+            </div>
+        </div>
+        <div class="stat-card-value" id="aMonthOrders">0</div>
+        <div class="stat-card-label">This Month Orders</div>
+    </div>
+    <div class="admin-stat-card" style="--card-color:#f59e0b">
+        <div class="stat-card-header">
+            <div class="stat-card-icon" style="background:#fef3c7;color:#d97706">
+                <i class="bi bi-people"></i>
+            </div>
+        </div>
+        <div class="stat-card-value" id="aNewCustomers">0</div>
+        <div class="stat-card-label">New Customers</div>
+    </div>
+    <div class="admin-stat-card" style="--card-color:#8b5cf6">
+        <div class="stat-card-header">
+            <div class="stat-card-icon" style="background:#ede9fe;color:#7c3aed">
+                <i class="bi bi-graph-up"></i>
+            </div>
+        </div>
+        <div class="stat-card-value" id="aAvgOrder">₹0</div>
+        <div class="stat-card-label">Avg Order Value</div>
+    </div>
+</div>
+
+<!-- Revenue Chart -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="admin-table-card">
+            <div class="admin-table-header">
+                <div class="admin-table-title">
+                    <i class="bi bi-bar-chart-line text-primary"></i>
+                    Revenue - Last 7 Days
+                </div>
+            </div>
+            <div style="padding:20px">
+                <div class="chart-container" style="height:320px">
+                    <canvas id="analyticsRevenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Status Chart -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="admin-table-card">
+            <div class="admin-table-header">
+                <div class="admin-table-title">
+                    <i class="bi bi-pie-chart"></i>
+                    Order Status Distribution
+                </div>
+            </div>
+            <div style="padding:20px">
+                <div class="chart-container" style="height:280px">
+                    <canvas id="statusDistChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="admin-table-card">
+            <div class="admin-table-header">
+                <div class="admin-table-title">
+                    <i class="bi bi-table"></i>
+                    Quick Summary
+                </div>
+            </div>
+            <div style="padding:20px">
+                <table class="admin-table">
+                    <tbody id="analyticsSummaryTable">
+                        <tr>
+                            <td colspan="2" class="text-center py-4">
+                                <div class="spinner-border spinner-border-sm"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    AdminSidebar.init();
+    const data = await AdminAuth.apiGet('/analytics/dashboard/');
+    if (!data.success) return;
+
+    const s = data.stats;
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    setText('aMonthRevenue', `₹${parseFloat(s.month_revenue).toLocaleString('en-IN')}`);
+    setText('aMonthOrders', s.month_orders);
+    setText('aNewCustomers', s.new_customers_month);
+    const avg = s.month_orders > 0 ? s.month_revenue / s.month_orders : 0;
+    setText('aAvgOrder', `₹${parseFloat(avg).toFixed(0)}`);
+
+    // Revenue Chart
+    const ctx = document.getElementById('analyticsRevenueChart');
+    if (ctx && data.daily_revenue) {
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.daily_revenue.map(d => d.date),
+                datasets: [{
+                    label: 'Revenue (₹)',
+                    data: data.daily_revenue.map(d => d.revenue),
+                    backgroundColor: 'rgba(26,26,26,0.8)',
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: v => `₹${(v/1000).toFixed(0)}k` }
+                    }
+                }
+            }
+        });
+    }
+
+    // Status Distribution Chart
+    const statusCtx = document.getElementById('statusDistChart');
+    if (statusCtx && data.status_breakdown) {
+        const sb = data.status_breakdown;
+        new Chart(statusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(sb),
+                datasets: [{
+                    data: Object.values(sb),
+                    backgroundColor: ['#f59e0b','#10b981','#3b82f6','#059669','#ef4444'],
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
+                cutout: '65%',
+            }
+        });
+    }
+
+    // Summary Table
+    const tbody = document.getElementById('analyticsSummaryTable');
+    if (tbody) {
+        const rows = [
+            ['Total Orders', s.total_orders],
+            ['Total Revenue', `₹${parseFloat(s.total_revenue).toLocaleString('en-IN')}`],
+            ['Total Customers', s.total_customers],
+            ['Total Products', s.total_products],
+            ['Today Orders', s.today_orders],
+            ["Today's Revenue", `₹${parseFloat(s.today_revenue).toFixed(0)}`],
+            ['Pending Orders', s.pending_orders],
+            ['Pending Payments', s.pending_payments],
+        ];
+        tbody.innerHTML = rows.map(([label, val]) => `
+            <tr>
+                <td style="color:var(--admin-text-muted);font-size:0.82rem">${label}</td>
+                <td style="font-weight:700;font-size:0.85rem;text-align:right">${val}</td>
+            </tr>
+        `).join('');
+    }
+});
+</script>
+{% endblock %}

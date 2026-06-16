@@ -1,0 +1,210 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Coupons - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Coupons{% endblock %}
+{% block nav_coupons %}active{% endblock %}
+
+{% block content %}
+
+<div style="display:flex;justify-content:flex-end;margin-bottom:20px">
+    <button class="admin-btn admin-btn-primary" onclick="AdminCoupons.showCreateForm()">
+        <i class="bi bi-plus-lg me-1"></i>Create Coupon
+    </button>
+</div>
+
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-tag"></i>All Coupons
+        </div>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Min Order</th>
+                    <th>Used / Max</th>
+                    <th>Valid Until</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="couponsTableBody">
+                <tr>
+                    <td colspan="8" class="text-center py-4">
+                        <div class="spinner-border spinner-border-sm me-2"></div>Loading...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Create Coupon Modal -->
+<div class="modal fade" id="createCouponModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius:16px;border:none">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Coupon</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="admin-label">Coupon Code *</label>
+                        <input type="text" id="newCouponCode" class="admin-input" placeholder="SUMMER20" style="text-transform:uppercase">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Discount Type *</label>
+                        <select id="newCouponType" class="admin-input admin-select">
+                            <option value="percentage">Percentage</option>
+                            <option value="fixed">Fixed Amount</option>
+                            <option value="free_shipping">Free Shipping</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Discount Value *</label>
+                        <input type="number" id="newCouponValue" class="admin-input" placeholder="10">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Min Order Value (₹)</label>
+                        <input type="number" id="newCouponMinOrder" class="admin-input" placeholder="500">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Max Discount (₹)</label>
+                        <input type="number" id="newCouponMaxDiscount" class="admin-input" placeholder="200">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Max Uses</label>
+                        <input type="number" id="newCouponMaxUses" class="admin-input" placeholder="100">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Valid From *</label>
+                        <input type="datetime-local" id="newCouponValidFrom" class="admin-input">
+                    </div>
+                    <div class="col-6">
+                        <label class="admin-label">Valid To *</label>
+                        <input type="datetime-local" id="newCouponValidTo" class="admin-input">
+                    </div>
+                    <div class="col-12">
+                        <label class="admin-label">Description</label>
+                        <input type="text" id="newCouponDesc" class="admin-input" placeholder="Brief description">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="admin-btn admin-btn-outline" data-bs-dismiss="modal">Cancel</button>
+                <button class="admin-btn admin-btn-primary" onclick="AdminCoupons.createCoupon()">
+                    Create Coupon
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const AdminCoupons = {
+    async init() {
+        AdminSidebar.init();
+        await this.loadCoupons();
+    },
+
+    async loadCoupons() {
+        const data = await AdminAuth.apiGet('/coupons/');
+        const tbody = document.getElementById('couponsTableBody');
+        if (!tbody) return;
+
+        if (!data.success || !data.coupons?.length) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No coupons yet</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.coupons.map(c => `
+            <tr>
+                <td><strong style="font-family:monospace">${c.code}</strong></td>
+                <td><span class="admin-badge badge-info">${c.discount_type}</span></td>
+                <td style="font-weight:700">
+                    ${c.discount_type === 'percentage' ? c.discount_value + '%' :
+                      c.discount_type === 'fixed' ? '₹' + c.discount_value : 'Free'}
+                </td>
+                <td>₹${c.min_order_value}</td>
+                <td>${c.used_count} / ${c.max_uses}</td>
+                <td style="font-size:0.78rem;color:var(--admin-text-muted)">
+                    ${new Date(c.valid_to).toLocaleDateString('en-IN')}
+                </td>
+                <td>
+                    <span class="admin-badge ${c.is_valid ? 'badge-success' : 'badge-danger'}">
+                        ${c.is_valid ? 'Valid' : 'Expired'}
+                    </span>
+                </td>
+                <td>
+                    <button class="admin-btn admin-btn-danger admin-btn-sm"
+                        onclick="AdminCoupons.deleteCoupon('${c.id}')">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    },
+
+    showCreateForm() {
+        // Set default dates
+        const now = new Date().toISOString().slice(0,16);
+        const nextYear = new Date(Date.now() + 365*24*60*60*1000).toISOString().slice(0,16);
+        document.getElementById('newCouponValidFrom').value = now;
+        document.getElementById('newCouponValidTo').value = nextYear;
+        new bootstrap.Modal(document.getElementById('createCouponModal')).show();
+    },
+
+    async createCoupon() {
+        const payload = {
+            code: document.getElementById('newCouponCode')?.value?.trim().toUpperCase(),
+            description: document.getElementById('newCouponDesc')?.value?.trim(),
+            discount_type: document.getElementById('newCouponType')?.value,
+            discount_value: parseFloat(document.getElementById('newCouponValue')?.value || 0),
+            min_order_value: parseFloat(document.getElementById('newCouponMinOrder')?.value || 0),
+            max_discount_amount: parseFloat(document.getElementById('newCouponMaxDiscount')?.value) || null,
+            max_uses: parseInt(document.getElementById('newCouponMaxUses')?.value || 100),
+            valid_from: document.getElementById('newCouponValidFrom')?.value,
+            valid_to: document.getElementById('newCouponValidTo')?.value,
+        };
+
+        if (!payload.code || !payload.discount_type || !payload.valid_from || !payload.valid_to) {
+            alert('Please fill all required fields!');
+            return;
+        }
+
+        const data = await AdminAuth.apiPost('/coupons/', payload);
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('createCouponModal'))?.hide();
+            alert('Coupon created successfully!');
+            await this.loadCoupons();
+        } else {
+            alert(data.message || 'Failed to create coupon');
+        }
+    },
+
+    async deleteCoupon(id) {
+        if (!confirm('Delete this coupon?')) return;
+        const res = await fetch(`/api/v1/coupons/${id}/`, {
+            method: 'DELETE',
+            headers: AdminAuth.getHeaders()
+        });
+        const data = await res.json();
+        if (data.success) {
+            alert('Coupon deleted!');
+            await this.loadCoupons();
+        }
+    },
+};
+
+document.addEventListener('DOMContentLoaded', () => AdminCoupons.init());
+</script>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/orders.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="shop-page-header">
+        <div class="container">
+            <h1 class="shop-page-title">My Account</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-layout">
+
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="profile-user-card">
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    </div>
+                    <div class="profile-name" id="profileName">Loading...</div>
+                    <p class="profile-email" id="profileEmail">...</p>
+                </div>
+
+                <nav class="profile-nav">
+                    <a href="#" class="profile-nav-item active" onclick="ProfilePage.showSection('info', this); return false;">
+                        <i class="bi bi-person"></i> Personal Info
+                    </a>
+                    <a href="/orders/" class="profile-nav-item">
+                        <i class="bi bi-bag-check"></i> My Orders
+                    </a>
+                    <a href="/wishlist/" class="profile-nav-item">
+                        <i class="bi bi-heart"></i> Wishlist
+                    </a>
+                    <a href="#" class="profile-nav-item" onclick="ProfilePage.showSection('addresses', this); return false;">
+                        <i class="bi bi-geo-alt"></i> Addresses
+                    </a>
+                    <a href="#" class="profile-nav-item" onclick="ProfilePage.showSection('password', this); return false;">
+                        <i class="bi bi-lock"></i> Change Password
+                    </a>
+                    <button class="profile-nav-item" onclick="SFAuth.logout()" style="color:var(--sf-danger)">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Content -->
+            <div class="profile-content">
+
+                <!-- Personal Info Section -->
+                <div class="profile-section" id="section-info">
+                    <div class="profile-content-card">
+                        <div class="profile-content-title">
+                            Personal Information
+                            <button class="step-edit-btn" id="editProfileBtn" onclick="ProfilePage.toggleEdit()">
+                                <i class="bi bi-pencil me-1"></i> Edit
+                            </button>
+                        </div>
+                        <form id="profileForm" onsubmit="ProfilePage.saveProfile(event)">
+                            <div class="profile-form-row">
+                                <div class="profile-field">
+                                    <label class="form-label-sf">First Name</label>
+                                    <input type="text" id="profFirstName" class="input-sf" disabled>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Last Name</label>
+                                    <input type="text" id="profLastName" class="input-sf" disabled>
+                                </div>
+                            </div>
+                            <div class="profile-form-row">
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Email</label>
+                                    <input type="email" id="profEmail" class="input-sf" disabled style="background:#f5f5f5">
+                                </div>
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Phone</label>
+                                    <input type="tel" id="profPhone" class="input-sf" disabled>
+                                </div>
+                            </div>
+                            <div class="profile-form-row">
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Gender</label>
+                                    <select id="profGender" class="input-sf" disabled>
+                                        <option value="">Select</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                        <option value="O">Other</option>
+                                        <option value="P">Prefer not to say</option>
+                                    </select>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Date of Birth</label>
+                                    <input type="date" id="profDOB" class="input-sf" disabled>
+                                </div>
+                            </div>
+                            <div class="profile-form-row d-none" id="profileSaveBtns">
+                                <div class="profile-field full-width">
+                                    <div class="form-actions">
+                                        <button type="submit" class="sf-btn-primary">Save Changes</button>
+                                        <button type="button" class="btn-cancel" onclick="ProfilePage.toggleEdit()">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Addresses Section -->
+                <div class="profile-section d-none" id="section-addresses">
+                    <div class="profile-content-card">
+                        <div class="profile-content-title">
+                            Saved Addresses
+                            <button class="step-edit-btn" onclick="ProfilePage.showAddAddressForm()">
+                                <i class="bi bi-plus me-1"></i> Add New
+                            </button>
+                        </div>
+                        <div id="profileAddressesList">
+                            <div class="skeleton" style="height:80px;border-radius:12px;margin-bottom:10px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password Section -->
+                <div class="profile-section d-none" id="section-password">
+                    <div class="profile-content-card">
+                        <div class="profile-content-title">Change Password</div>
+                        <form onsubmit="ProfilePage.changePassword(event)">
+                            <div class="profile-form-row" style="grid-template-columns:1fr">
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Current Password</label>
+                                    <input type="password" id="currentPassword" class="input-sf" placeholder="Enter current password" required>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="form-label-sf">New Password</label>
+                                    <input type="password" id="newPassword" class="input-sf" placeholder="Enter new password" required>
+                                </div>
+                                <div class="profile-field">
+                                    <label class="form-label-sf">Confirm New Password</label>
+                                    <input type="password" id="confirmNewPassword" class="input-sf" placeholder="Confirm new password" required>
+                                </div>
+                                <div class="profile-field">
+                                    <button type="submit" class="sf-btn-primary">Update Password</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/profile_page.js' %}"></script>
+{% endblock %}

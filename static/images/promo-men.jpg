@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+        width="400" height="450"
+        viewBox="0 0 400 450">
+      <rect width="400" height="450" fill="#f0f4f8"/>
+      <text x="200" y="225"
+        font-family="Arial, sans-serif"
+        font-size="26"
+        fill="#999"
+        text-anchor="middle"
+        dominant-baseline="middle">
+        Men Promo
+      </text>
+    </svg>

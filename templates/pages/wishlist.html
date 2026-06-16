@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/orders.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="wishlist-page">
+    <div class="shop-page-header">
+        <div class="container">
+            <h1 class="shop-page-title">
+                <i class="bi bi-heart me-2"></i>My Wishlist
+            </h1>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div id="wishlistLoading">
+            <div class="wishlist-grid">
+                {% for i in "1234" %}
+                <div class="product-skeleton">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-text mt-2"></div>
+                    <div class="skeleton skeleton-price mt-2"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="d-none" id="wishlistEmpty">
+            <div class="wishlist-empty">
+                <div class="wishlist-empty-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+                <h4>Your Wishlist is Empty</h4>
+                <p>Save items you love to your wishlist and shop them later.</p>
+                <a href="/shop/" class="sf-btn-primary">
+                    <i class="bi bi-bag me-2"></i>Explore Products
+                </a>
+            </div>
+        </div>
+
+        <div class="d-none" id="wishlistContent">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0" id="wishlistCount" style="font-weight:700">0 Items</h5>
+            </div>
+            <div class="wishlist-grid" id="wishlistGrid"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/wishlist_page.js' %}"></script>
+{% endblock %}

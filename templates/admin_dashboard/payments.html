@@ -1,0 +1,138 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Payments - Sree Fashions Admin{% endblock %}
+{% block page_title %}Payment Verification{% endblock %}
+{% block nav_payments %}active{% endblock %}
+
+{% block content %}
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="admin-stat-card" style="--card-color:#f59e0b">
+            <div class="stat-card-header">
+                <div class="stat-card-icon" style="background:#fef3c7;color:#d97706">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+            <div class="stat-card-value" id="statSubmitted">0</div>
+            <div class="stat-card-label">Awaiting Verification</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-stat-card" style="--card-color:#10b981">
+            <div class="stat-card-header">
+                <div class="stat-card-icon" style="background:#d1fae5;color:#059669">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+            </div>
+            <div class="stat-card-value" id="statVerified">0</div>
+            <div class="stat-card-label">Verified Today</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-stat-card" style="--card-color:#ef4444">
+            <div class="stat-card-header">
+                <div class="stat-card-icon" style="background:#fee2e2;color:#dc2626">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+            </div>
+            <div class="stat-card-value" id="statRejected">0</div>
+            <div class="stat-card-label">Rejected</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="admin-stat-card" style="--card-color:#3b82f6">
+            <div class="stat-card-header">
+                <div class="stat-card-icon" style="background:#dbeafe;color:#2563eb">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+            </div>
+            <div class="stat-card-value" id="statTotalVerified">₹0</div>
+            <div class="stat-card-label">Total Verified Amount</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="admin-filter-bar">
+    <select class="admin-input admin-select" id="paymentStatusFilter" style="width:180px" onchange="AdminPayments.loadPayments()">
+        <option value="submitted">Awaiting Verification</option>
+        <option value="verified">Verified</option>
+        <option value="rejected">Rejected</option>
+        <option value="">All Payments</option>
+    </select>
+    <input type="text" class="admin-input" id="paymentSearchInput"
+        placeholder="Search UTR or Order..."
+        style="width:220px">
+</div>
+
+<!-- Payments Table -->
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-phone"></i>
+            UPI Payment Submissions
+        </div>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>UTR Number</th>
+                    <th>App</th>
+                    <th>Screenshot</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="paymentsTableBody">
+                <tr>
+                    <td colspan="9" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading payments...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Payment Verify Modal -->
+<div class="modal fade" id="verifyPaymentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="border-radius:16px;border:none">
+            <div class="modal-header">
+                <h5 class="modal-title">Verify Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="verifyModalBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="admin-btn admin-btn-outline" data-bs-dismiss="modal">Close</button>
+                <button class="admin-btn admin-btn-danger" onclick="AdminPayments.rejectPayment()">
+                    <i class="bi bi-x-circle me-1"></i> Reject
+                </button>
+                <button class="admin-btn admin-btn-success" onclick="AdminPayments.approvePayment()">
+                    <i class="bi bi-check-circle me-1"></i> Approve Payment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => AdminPayments.init());
+</script>
+{% endblock %}

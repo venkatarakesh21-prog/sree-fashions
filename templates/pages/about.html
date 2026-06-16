@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/orders.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <div class="container">
+        <span class="section-badge">About Us</span>
+        <h1>We Are <span class="text-highlight">Sree Fashions</span></h1>
+        <p>Your one-stop destination for premium Men's, Women's & Kids' fashion. We believe in making quality fashion accessible to everyone at affordable prices.</p>
+    </div>
+</div>
+
+<div class="about-values">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Our Values</span>
+            <h2 class="section-title">What Makes Us Different</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-gem"></i></div>
+                    <h5>Premium Quality</h5>
+                    <p>We source only the finest fabrics and materials for our products.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-currency-rupee"></i></div>
+                    <h5>Affordable Prices</h5>
+                    <p>Best fashion at prices that won't break the bank.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-stars"></i></div>
+                    <h5>Latest Trends</h5>
+                    <p>Stay updated with the latest fashion trends.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="value-card">
+                    <div class="value-icon"><i class="bi bi-heart"></i></div>
+                    <h5>Customer First</h5>
+                    <p>Your satisfaction is our top priority always.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="sf-section bg-light-gray">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="section-badge">Our Story</span>
+                <h2 class="section-title">From Passion to Fashion</h2>
+                <p style="color:var(--sf-text-secondary);line-height:1.8;font-size:0.95rem">
+                    Sree Fashions started with a simple vision - to make high-quality fashion accessible to everyone. What began as a small store has now grown into a trusted online fashion destination serving thousands of happy customers across India.
+                </p>
+                <p style="color:var(--sf-text-secondary);line-height:1.8;font-size:0.95rem">
+                    We carefully curate our collections to bring you the latest trends in men's, women's, and kids' fashion. Every piece in our store is handpicked for quality, comfort, and style.
+                </p>
+                <div class="hero-stats mt-4">
+                    <div class="stat-item">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Authentic</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div style="background:var(--sf-bg-gray);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;color:var(--sf-text-muted);font-size:3rem">
+                    <i class="bi bi-image"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

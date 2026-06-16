@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop All Products - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="shop-page">
+
+    <!-- Shop Header -->
+    <div class="shop-page-header">
+        <div class="container">
+            <div class="shop-header-content">
+                <div>
+                    <h1 class="shop-page-title" id="shopPageTitle">All Products</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb sf-breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="/">Home</a>
+                            </li>
+                            <li class="breadcrumb-item active" id="breadcrumbCurrent">
+                                Shop
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="shop-result-count">
+                    <span id="resultCount">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="shop-layout">
+
+            <!-- ====== SIDEBAR FILTERS ====== -->
+            <aside class="shop-sidebar" id="shopSidebar">
+
+                <!-- Mobile Filter Header -->
+                <div class="sidebar-mobile-header">
+                    <h6 class="sidebar-title">Filters</h6>
+                    <button class="sidebar-close-btn" id="closeSidebarBtn">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Clear Filters -->
+                <div class="filter-clear-row">
+                    <span class="filter-section-title">Filters</span>
+                    <button class="filter-clear-btn" id="clearAllFilters">
+                        Clear All
+                    </button>
+                </div>
+
+                <!-- Gender Filter -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Gender</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="gender"
+                                value="" class="filter-radio">
+                            <span class="filter-option-label">All</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="gender"
+                                value="men" class="filter-radio">
+                            <span class="filter-option-label">Men</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="gender"
+                                value="women" class="filter-radio">
+                            <span class="filter-option-label">Women</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="gender"
+                                value="kids" class="filter-radio">
+                            <span class="filter-option-label">Kids</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Category</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="filter-options" id="categoryFilterOptions">
+                        <div class="filter-loading">
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text mt-2"></div>
+                            <div class="skeleton skeleton-text mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Price Range</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="price-range-filter">
+                        <div class="price-inputs">
+                            <div class="price-input-wrapper">
+                                <span class="price-currency">₹</span>
+                                <input type="number"
+                                    id="minPrice"
+                                    placeholder="Min"
+                                    class="price-input"
+                                    min="0">
+                            </div>
+                            <span class="price-separator">—</span>
+                            <div class="price-input-wrapper">
+                                <span class="price-currency">₹</span>
+                                <input type="number"
+                                    id="maxPrice"
+                                    placeholder="Max"
+                                    class="price-input"
+                                    min="0">
+                            </div>
+                        </div>
+                        <div class="price-presets">
+                            <button class="price-preset"
+                                data-min="0" data-max="500">
+                                Under ₹500
+                            </button>
+                            <button class="price-preset"
+                                data-min="500" data-max="1000">
+                                ₹500 - ₹1000
+                            </button>
+                            <button class="price-preset"
+                                data-min="1000" data-max="2000">
+                                ₹1000 - ₹2000
+                            </button>
+                            <button class="price-preset"
+                                data-min="2000" data-max="">
+                                Above ₹2000
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Size</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="size-filter-options" id="sizeFilterOptions">
+                        <div class="filter-loading">
+                            <div class="skeleton skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Color</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="color-filter-options" id="colorFilterOptions">
+                        <div class="filter-loading">
+                            <div class="skeleton skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Filters -->
+                <div class="filter-section">
+                    <h6 class="filter-title">
+                        <span>Special</span>
+                        <i class="bi bi-chevron-down filter-toggle-icon"></i>
+                    </h6>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox"
+                                name="special"
+                                value="is_new_arrival"
+                                class="filter-checkbox">
+                            <span class="filter-option-label">
+                                <i class="bi bi-star me-1 text-warning"></i>
+                                New Arrivals
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox"
+                                name="special"
+                                value="is_best_seller"
+                                class="filter-checkbox">
+                            <span class="filter-option-label">
+                                <i class="bi bi-fire me-1 text-danger"></i>
+                                Best Sellers
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox"
+                                name="special"
+                                value="is_flash_sale"
+                                class="filter-checkbox">
+                            <span class="filter-option-label">
+                                <i class="bi bi-lightning me-1 text-purple"></i>
+                                Flash Sale
+                            </span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox"
+                                name="special"
+                                value="in_stock"
+                                class="filter-checkbox">
+                            <span class="filter-option-label">
+                                <i class="bi bi-check-circle me-1 text-success"></i>
+                                In Stock Only
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Apply Button (Mobile) -->
+                <div class="sidebar-apply-btn-wrapper">
+                    <button class="sf-btn-primary w-100"
+                        id="applyFiltersBtn"
+                        onclick="ShopPage.applyFilters()">
+                        Apply Filters
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Sidebar Overlay (Mobile) -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- ====== MAIN CONTENT ====== -->
+            <div class="shop-main">
+
+                <!-- Shop Toolbar -->
+                <div class="shop-toolbar">
+                    <button class="filter-toggle-btn" id="filterToggleBtn">
+                        <i class="bi bi-sliders me-2"></i>
+                        Filters
+                        <span class="active-filter-count d-none"
+                            id="activeFilterCount">0</span>
+                    </button>
+
+                    <div class="toolbar-right">
+                        <!-- Sort -->
+                        <div class="sort-wrapper">
+                            <select class="sort-select" id="sortSelect">
+                                <option value="-created_at">Newest First</option>
+                                <option value="price">Price: Low to High</option>
+                                <option value="-price">Price: High to Low</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="-name">Name Z-A</option>
+                            </select>
+                        </div>
+
+                        <!-- View Toggle -->
+                        <div class="view-toggle">
+                            <button class="view-btn active"
+                                id="gridViewBtn"
+                                onclick="ShopPage.setView('grid')"
+                                title="Grid View">
+                                <i class="bi bi-grid"></i>
+                            </button>
+                            <button class="view-btn"
+                                id="listViewBtn"
+                                onclick="ShopPage.setView('list')"
+                                title="List View">
+                                <i class="bi bi-list-ul"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Filters Tags -->
+                <div class="active-filters-row d-none" id="activeFiltersRow">
+                    <div class="active-filters-list" id="activeFiltersList"></div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="shopProductsGrid">
+                    {% for i in "12345678" %}
+                    <div class="product-grid-item">
+                        <div class="product-skeleton">
+                            <div class="skeleton skeleton-image"></div>
+                            <div class="skeleton skeleton-text mt-2"></div>
+                            <div class="skeleton skeleton-text-sm mt-1"></div>
+                            <div class="skeleton skeleton-price mt-2"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- No Products Found -->
+                <div class="no-products d-none" id="noProductsFound">
+                    <div class="no-products-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h4>No Products Found</h4>
+                    <p>Try adjusting your filters or search query</p>
+                    <button class="sf-btn-primary"
+                        onclick="ShopPage.clearAllFilters()">
+                        Clear Filters
+                    </button>
+                </div>
+
+                <!-- Pagination -->
+                <div class="shop-pagination" id="shopPagination"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/shop.js' %}"></script>
+{% endblock %}

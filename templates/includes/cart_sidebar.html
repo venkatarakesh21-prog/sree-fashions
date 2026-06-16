@@ -1,0 +1,95 @@
+<!-- Cart Sidebar -->
+<div class="sf-cart-sidebar" id="sfCartSidebar">
+    <div class="cart-sidebar-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar-panel">
+
+        <!-- Cart Header -->
+        <div class="cart-header">
+            <div class="cart-header-left">
+                <h5 class="cart-title">
+                    <i class="bi bi-bag me-2"></i>
+                    My Cart
+                </h5>
+                <span class="cart-item-count" id="cartSidebarCount">0 items</span>
+            </div>
+            <button class="cart-close-btn" id="cartCloseBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="cart-items-wrapper" id="cartItemsWrapper">
+            <!-- Empty Cart State -->
+            <div class="cart-empty" id="cartEmptyState">
+                <div class="cart-empty-icon">
+                    <i class="bi bi-bag-x"></i>
+                </div>
+                <h6>Your cart is empty</h6>
+                <p>Add items to your cart to continue shopping</p>
+                <a href="/shop/" class="sf-btn-primary" onclick="SFCart.closeSidebar()">
+                    Shop Now
+                </a>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsList"></div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-footer" id="cartFooter" style="display:none">
+
+            <!-- Coupon -->
+            <div class="cart-coupon-section">
+                <div class="coupon-input-group" id="couponInputGroup">
+                    <input type="text"
+                        id="couponInput"
+                        placeholder="Enter coupon code"
+                        class="coupon-input"
+                    >
+                    <button class="coupon-apply-btn" onclick="SFCart.applyCoupon()">
+                        Apply
+                    </button>
+                </div>
+                <div class="coupon-applied d-none" id="couponApplied">
+                    <div class="coupon-applied-info">
+                        <i class="bi bi-tag-fill text-success me-2"></i>
+                        <span id="couponAppliedCode"></span>
+                    </div>
+                    <button class="coupon-remove-btn" onclick="SFCart.removeCoupon()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">₹0</span>
+                </div>
+                <div class="summary-row discount-row d-none" id="discountRow">
+                    <span>Discount</span>
+                    <span class="text-success" id="cartDiscount">-₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="cartShipping">₹99</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                <p class="free-shipping-info" id="freeShippingInfo"></p>
+            </div>
+
+            <!-- Checkout Button -->
+            <a href="/checkout/" class="checkout-btn" id="checkoutBtn">
+                <span>Proceed to Checkout</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="/cart/" class="view-cart-btn" onclick="SFCart.closeSidebar()">
+                View Full Cart
+            </a>
+        </div>
+    </div>
+</div>

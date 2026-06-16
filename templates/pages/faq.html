@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ - Sree Fashions{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <h1 class="shop-page-title">Frequently Asked Questions</h1>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container" style="max-width:800px">
+
+        <div class="accordion" id="faqAccordion">
+
+            {% for faq in faqs %}
+            <div class="accordion-item" style="border:1px solid var(--sf-border);border-radius:var(--radius-md);margin-bottom:12px;overflow:hidden">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq{{ forloop.counter }}"
+                        style="font-weight:600;font-size:0.9rem;background:white;color:var(--sf-primary)">
+                        {{ faq.question }}
+                    </button>
+                </h2>
+                <div id="faq{{ forloop.counter }}"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+                    <div class="accordion-body" style="font-size:0.875rem;color:var(--sf-text-secondary);line-height:1.7">
+                        {{ faq.answer }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+
+            <!-- Static FAQs if no DB data -->
+            {% for item in faq_list %}
+            <div class="accordion-item" style="border:1px solid var(--sf-border);border-radius:var(--radius-md);margin-bottom:12px;overflow:hidden">
+                <h2 class="accordion-header">
+                    <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faqItem{{ forloop.counter }}"
+                        style="font-weight:600;font-size:0.9rem;background:white;color:var(--sf-primary)">
+                        {{ item.q }}
+                    </button>
+                </h2>
+                <div id="faqItem{{ forloop.counter }}"
+                    class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
+                    <div class="accordion-body" style="font-size:0.875rem;color:var(--sf-text-secondary);line-height:1.7">
+                        {{ item.a }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-5">
+            <h5 style="font-weight:700;color:var(--sf-primary);margin-bottom:12px">
+                Still have questions?
+            </h5>
+            <p style="color:var(--sf-text-muted);font-size:0.875rem;margin-bottom:20px">
+                We're here to help! Contact us through any channel.
+            </p>
+            <a href="/contact/" class="sf-btn-primary me-3">Contact Us</a>
+            <a href="https://wa.me/917842747299" target="_blank"
+                class="sf-btn-outline">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

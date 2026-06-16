@@ -1,0 +1,147 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Customers - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Customers{% endblock %}
+{% block nav_users %}active{% endblock %}
+
+{% block content %}
+
+<div class="admin-filter-bar">
+    <input type="text" class="admin-input" id="userSearch"
+        placeholder="Search by name or email..."
+        style="width:280px"
+        oninput="AdminUsers.search()">
+</div>
+
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-people"></i>
+            All Customers
+            <span class="nav-count ms-2" id="userTotalCount">-</span>
+        </div>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Orders</th>
+                    <th>Joined</th>
+                    <th>Verified</th>
+                    <th>Provider</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <tr>
+                    <td colspan="7" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading customers...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const AdminUsers = {
+    users: [],
+
+    async init() {
+        AdminSidebar.init();
+        await this.loadUsers();
+    },
+
+    async loadUsers() {
+        // Use Django admin API or custom endpoint
+        // For now show placeholder
+        const tbody = document.getElementById('usersTableBody');
+        if (!tbody) return;
+
+        // Try to get from orders to get customer info
+        const data = await AdminAuth.apiGet('/orders/');
+        if (!data.success) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No data available</td></tr>';
+            return;
+        }
+
+        // Extract unique customers from orders
+        const customersMap = {};
+        (data.orders || []).forEach(order => {
+            const email = order.user_email || order.shipping_full_name;
+            if (email && !customersMap[email]) {
+                customersMap[email] = {
+                    name: order.shipping_full_name,
+                    phone: order.shipping_phone,
+                    orders: 0,
+                    joined: order.created_at,
+                };
+            }
+            if (customersMap[email]) customersMap[email].orders++;
+        });
+
+        this.users = Object.values(customersMap);
+
+        const countEl = document.getElementById('userTotalCount');
+        if (countEl) countEl.textContent = this.users.length;
+
+        if (!this.users.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No customers yet</td></tr>';
+            return;
+        }
+
+        this.renderUsers(this.users);
+    },
+
+    renderUsers(users) {
+        const tbody = document.getElementById('usersTableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = users.map(u => `
+            <tr>
+                <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:36px;height:36px;border-radius:50%;background:var(--admin-primary);
+                            color:white;display:flex;align-items:center;justify-content:center;
+                            font-weight:700;font-size:0.85rem;flex-shrink:0">
+                            ${(u.name || 'U')[0].toUpperCase()}
+                        </div>
+                        <div>
+                            <div style="font-weight:600;font-size:0.85rem">${u.name || 'N/A'}</div>
+                        </div>
+                    </div>
+                </td>
+                <td style="font-size:0.82rem">${u.phone || '-'}</td>
+                <td style="font-weight:700">${u.orders}</td>
+                <td style="font-size:0.78rem;color:var(--admin-text-muted)">
+                    ${new Date(u.joined).toLocaleDateString('en-IN')}
+                </td>
+                <td><span class="admin-badge badge-success">Yes</span></td>
+                <td><span class="admin-badge badge-gray">Email</span></td>
+                <td><span class="admin-badge badge-success">Active</span></td>
+            </tr>
+        `).join('');
+    },
+
+    search() {
+        clearTimeout(this._t);
+        this._t = setTimeout(() => {
+            const q = document.getElementById('userSearch')?.value?.toLowerCase();
+            const filtered = q ? this.users.filter(u =>
+                (u.name || '').toLowerCase().includes(q)
+            ) : this.users;
+            this.renderUsers(filtered);
+        }, 300);
+    },
+};
+
+document.addEventListener('DOMContentLoaded', () => AdminUsers.init());
+</script>
+{% endblock %}

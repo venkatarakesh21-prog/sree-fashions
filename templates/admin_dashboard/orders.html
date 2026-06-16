@@ -1,0 +1,149 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Orders - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Orders{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block content %}
+
+<!-- Filter Bar -->
+<div class="admin-filter-bar">
+    <select class="admin-input admin-select" id="orderStatusFilter" style="width:160px" onchange="AdminOrders.applyFilters()">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="payment_verification">Payment Verification</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="processing">Processing</option>
+        <option value="shipped">Shipped</option>
+        <option value="out_for_delivery">Out for Delivery</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+    </select>
+    <input type="text" class="admin-input" id="orderSearchInput"
+        placeholder="Search order number..."
+        style="width:220px"
+        oninput="AdminOrders.applyFilters()">
+    <input type="date" class="admin-input" id="orderDateFilter"
+        style="width:160px"
+        onchange="AdminOrders.applyFilters()">
+    <button class="admin-btn admin-btn-outline" onclick="AdminOrders.clearFilters()">
+        <i class="bi bi-x-circle me-1"></i> Clear
+    </button>
+    <div class="ms-auto" style="font-size:0.82rem;color:var(--admin-text-muted)">
+        <span id="ordersResultCount">Loading...</span>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-bag-check"></i>
+            All Orders
+        </div>
+        <div class="admin-table-actions">
+            <button class="admin-btn admin-btn-outline admin-btn-sm" onclick="AdminOrders.exportCSV()">
+                <i class="bi bi-download me-1"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        Loading orders...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-pagination">
+        <span class="admin-page-info" id="adminOrderPageInfo">Showing 0 orders</span>
+        <div class="admin-page-btns" id="adminOrderPageBtns"></div>
+    </div>
+</div>
+
+<!-- Order Detail Modal -->
+<div class="modal fade" id="orderDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius:16px;border:none">
+            <div class="modal-header" style="border-bottom:1px solid var(--admin-border)">
+                <h5 class="modal-title" id="orderModalTitle">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="orderModalBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border" role="status"></div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top:1px solid var(--admin-border)">
+                <div class="d-flex gap-2 flex-wrap w-100" id="orderModalActions"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius:16px;border:none">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Order Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="updateOrderNumber">
+                <div class="mb-3">
+                    <label class="admin-label">New Status</label>
+                    <select class="admin-input admin-select" id="newOrderStatus">
+                        <option value="confirmed">Confirmed</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="out_for_delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="admin-label">Tracking Number (Optional)</label>
+                    <input type="text" class="admin-input" id="trackingNumber" placeholder="Enter tracking number">
+                </div>
+                <div class="mb-3">
+                    <label class="admin-label">Admin Note (Optional)</label>
+                    <textarea class="admin-input" id="adminNote" rows="3" placeholder="Note for records..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="admin-btn admin-btn-outline" data-bs-dismiss="modal">Cancel</button>
+                <button class="admin-btn admin-btn-primary" onclick="AdminOrders.updateStatus()">
+                    Update Status
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => AdminOrders.init());
+</script>
+{% endblock %}

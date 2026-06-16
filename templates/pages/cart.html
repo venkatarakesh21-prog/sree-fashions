@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Cart - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/cart.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+
+    <!-- Page Header -->
+    <div class="shop-page-header">
+        <div class="container">
+            <div class="shop-header-content">
+                <div>
+                    <h1 class="shop-page-title">My Cart</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb sf-breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="/">Home</a>
+                            </li>
+                            <li class="breadcrumb-item active">Cart</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+
+        <!-- Loading State -->
+        <div id="cartPageLoading">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    {% for i in "123" %}
+                    <div class="skeleton mb-3"
+                        style="height:120px;border-radius:12px">
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="col-lg-4">
+                    <div class="skeleton"
+                        style="height:300px;border-radius:12px">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty Cart -->
+        <div class="cart-page-empty d-none" id="cartPageEmpty">
+            <div class="empty-cart-wrapper">
+                <div class="empty-cart-icon">
+                    <i class="bi bi-bag-x"></i>
+                </div>
+                <h3 class="empty-cart-title">Your Cart is Empty</h3>
+                <p class="empty-cart-text">
+                    Looks like you haven't added anything to your cart yet.
+                    Start shopping to fill it up!
+                </p>
+                <a href="/shop/" class="sf-btn-primary">
+                    <i class="bi bi-bag me-2"></i>
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Cart Content -->
+        <div class="d-none" id="cartPageContent">
+            <div class="row g-4 align-items-start">
+
+                <!-- LEFT: Cart Items -->
+                <div class="col-lg-8">
+
+                    <!-- Cart Header -->
+                    <div class="cart-page-header">
+                        <h5 class="cart-page-count" id="cartPageCount">
+                            0 Items
+                        </h5>
+                        <button class="clear-cart-btn"
+                            onclick="CartPage.clearCart()">
+                            <i class="bi bi-trash me-1"></i>
+                            Clear Cart
+                        </button>
+                    </div>
+
+                    <!-- Items List -->
+                    <div id="cartPageItems"></div>
+
+                    <!-- Continue Shopping -->
+                    <a href="/shop/" class="continue-shopping-link">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Continue Shopping
+                    </a>
+                </div>
+
+                <!-- RIGHT: Order Summary -->
+                <div class="col-lg-4">
+                    <div class="cart-summary-card sticky-top"
+                        style="top: calc(var(--navbar-height) + 20px)">
+
+                        <h5 class="summary-card-title">Order Summary</h5>
+
+                        <!-- Coupon Input -->
+                        <div class="summary-coupon-section">
+                            <div class="coupon-input-row" id="couponRow">
+                                <input type="text"
+                                    id="cartCouponInput"
+                                    placeholder="Enter coupon code"
+                                    class="coupon-field"
+                                >
+                                <button class="coupon-apply-btn"
+                                    onclick="CartPage.applyCoupon()">
+                                    Apply
+                                </button>
+                            </div>
+                            <div class="coupon-applied-row d-none"
+                                id="couponAppliedRow">
+                                <div class="coupon-applied-info">
+                                    <i class="bi bi-tag-fill
+                                        text-success me-2"></i>
+                                    <span id="appliedCouponCode"></span>
+                                </div>
+                                <button class="remove-coupon-btn"
+                                    onclick="CartPage.removeCoupon()">
+                                    <i class="bi bi-x"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Price Breakdown -->
+                        <div class="summary-breakdown">
+                            <div class="summary-line">
+                                <span>Subtotal</span>
+                                <span id="summarySubtotal">₹0</span>
+                            </div>
+                            <div class="summary-line d-none"
+                                id="summaryDiscountLine">
+                                <span class="text-success">Discount</span>
+                                <span class="text-success"
+                                    id="summaryDiscount">
+                                    -₹0
+                                </span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Shipping</span>
+                                <span id="summaryShipping">₹99</span>
+                            </div>
+                            <div class="summary-line summary-total-line">
+                                <span>Total</span>
+                                <span id="summaryTotal">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Free Shipping Info -->
+                        <div class="free-shipping-bar" id="freeShippingBar">
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <a href="/checkout/"
+                            class="checkout-page-btn"
+                            id="checkoutPageBtn">
+                            Proceed to Checkout
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <!-- Security Badges -->
+                        <div class="security-badges">
+                            <div class="security-badge">
+                                <i class="bi bi-shield-lock"></i>
+                                <span>Secure Checkout</span>
+                            </div>
+                            <div class="security-badge">
+                                <i class="bi bi-phone"></i>
+                                <span>UPI Payment</span>
+                            </div>
+                            <div class="security-badge">
+                                <i class="bi bi-arrow-return-left"></i>
+                                <span>Easy Returns</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cart_page.js' %}"></script>
+{% endblock %}

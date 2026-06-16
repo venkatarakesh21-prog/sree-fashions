@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Fashion Blog - Sree Fashions{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <div class="shop-header-content">
+            <div>
+                <h1 class="shop-page-title">Fashion Blog</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb sf-breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Blog</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container">
+        <div class="text-center py-5">
+            <div style="font-size:4rem;color:var(--sf-border);margin-bottom:20px">
+                <i class="bi bi-journal-richtext"></i>
+            </div>
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary)">
+                Coming Soon!
+            </h4>
+            <p style="color:var(--sf-text-muted);font-size:0.9rem;max-width:400px;margin:12px auto 28px">
+                We're working on exciting fashion tips, style guides and trend updates for you. Stay tuned!
+            </p>
+            <a href="/" class="sf-btn-outline">
+                <i class="bi bi-arrow-left me-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

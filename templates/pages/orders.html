@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Orders - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/orders.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+
+    <!-- Header -->
+    <div class="shop-page-header">
+        <div class="container">
+            <div class="shop-header-content">
+                <div>
+                    <h1 class="shop-page-title">My Orders</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb sf-breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/profile/">Profile</a></li>
+                            <li class="breadcrumb-item active">Orders</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+
+        <!-- Order Tabs -->
+        <div class="order-filter-tabs" id="orderFilterTabs">
+            <button class="order-tab active" data-status="all" onclick="OrdersPage.filterOrders('all', this)">
+                All Orders
+            </button>
+            <button class="order-tab" data-status="pending" onclick="OrdersPage.filterOrders('pending', this)">
+                Pending
+            </button>
+            <button class="order-tab" data-status="confirmed" onclick="OrdersPage.filterOrders('confirmed', this)">
+                Confirmed
+            </button>
+            <button class="order-tab" data-status="shipped" onclick="OrdersPage.filterOrders('shipped', this)">
+                Shipped
+            </button>
+            <button class="order-tab" data-status="delivered" onclick="OrdersPage.filterOrders('delivered', this)">
+                Delivered
+            </button>
+            <button class="order-tab" data-status="cancelled" onclick="OrdersPage.filterOrders('cancelled', this)">
+                Cancelled
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div id="ordersLoading">
+            {% for i in "123" %}
+            <div class="skeleton mb-3" style="height:160px;border-radius:12px"></div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty Orders -->
+        <div class="orders-empty d-none" id="ordersEmpty">
+            <div class="empty-orders-wrapper">
+                <div class="empty-icon">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+                <h4>No Orders Yet</h4>
+                <p>Looks like you haven't placed any orders yet. Start shopping now!</p>
+                <a href="/shop/" class="sf-btn-primary">
+                    <i class="bi bi-bag me-2"></i>Start Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Orders List -->
+        <div id="ordersList" class="d-none"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/orders_page.js' %}"></script>
+{% endblock %}

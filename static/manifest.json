@@ -1,0 +1,44 @@
+{
+  "name": "Sree Fashions",
+  "short_name": "SreeFashions",
+  "description": "Sree Fashions - Style Redefined. Shop Men, Women & Kids Fashion Online.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a1a1a",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en-IN",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "/static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shop Now",
+      "url": "/shop/",
+      "description": "Browse all products"
+    },
+    {
+      "name": "My Orders",
+      "url": "/orders/",
+      "description": "Track your orders"
+    },
+    {
+      "name": "Flash Sale",
+      "url": "/shop/?is_flash_sale=true",
+      "description": "Flash sale products"
+    }
+  ]
+}

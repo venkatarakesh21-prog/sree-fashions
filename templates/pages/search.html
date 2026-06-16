@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <div class="shop-header-content">
+            <div>
+                <h1 class="shop-page-title" id="searchPageTitle">
+                    Search Results
+                </h1>
+                <p class="text-muted" style="font-size:0.85rem;margin:4px 0 0"
+                    id="searchSubtitle">
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+
+    <!-- Search Bar -->
+    <div class="search-page-bar">
+        <div class="search-page-input-wrapper">
+            <i class="bi bi-search search-page-icon"></i>
+            <input type="text" id="searchPageInput"
+                placeholder="Search products, brands, categories..."
+                class="search-page-input"
+                autocomplete="off">
+            <button class="search-page-btn" onclick="SearchPage.search()">
+                Search
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="searchLoading" class="d-none">
+        <div class="row g-3 mt-3">
+            {% for i in "12345678" %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-skeleton">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-text mt-2"></div>
+                    <div class="skeleton skeleton-price mt-2"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- No Results -->
+    <div class="d-none text-center py-5" id="searchNoResults">
+        <div style="font-size:4rem;color:var(--sf-border);margin-bottom:20px">
+            <i class="bi bi-search"></i>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--sf-primary)">
+            No Results Found
+        </h4>
+        <p style="color:var(--sf-text-muted);margin-bottom:24px"
+            id="searchNoResultsMsg">
+        </p>
+        <a href="/shop/" class="sf-btn-primary">
+            Browse All Products
+        </a>
+    </div>
+
+    <!-- Results -->
+    <div class="row g-3 g-md-4 mt-2" id="searchResults"></div>
+
+    <!-- Popular Searches -->
+    <div class="popular-searches" id="popularSearches">
+        <h6 style="font-weight:700;color:var(--sf-primary);margin-bottom:14px">
+            Popular Searches
+        </h6>
+        <div class="popular-tags">
+            <a href="/search/?q=shirts" class="popular-tag">Shirts</a>
+            <a href="/search/?q=sarees" class="popular-tag">Sarees</a>
+            <a href="/search/?q=jeans" class="popular-tag">Jeans</a>
+            <a href="/search/?q=kurtis" class="popular-tag">Kurtis</a>
+            <a href="/search/?q=kids" class="popular-tag">Kids Wear</a>
+            <a href="/search/?q=ethnic" class="popular-tag">Ethnic Wear</a>
+            <a href="/search/?q=dress" class="popular-tag">Dresses</a>
+            <a href="/search/?q=formal" class="popular-tag">Formal Wear</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.search-page-bar {
+    max-width: 600px;
+    margin: 0 auto 36px;
+}
+
+.search-page-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 2px solid var(--sf-primary);
+    border-radius: var(--radius-full);
+    padding: 6px 6px 6px 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.search-page-icon {
+    color: var(--sf-text-muted);
+    flex-shrink: 0;
+}
+
+.search-page-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: var(--sf-primary);
+    background: none;
+}
+
+.search-page-btn {
+    padding: 10px 24px;
+    background: var(--sf-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.search-page-btn:hover {
+    background: var(--sf-accent);
+}
+
+.popular-searches {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.popular-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.popular-tag {
+    padding: 8px 20px;
+    border: 1.5px solid var(--sf-border);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+    background: white;
+}
+
+.popular-tag:hover {
+    border-color: var(--sf-primary);
+    color: var(--sf-primary);
+    background: var(--sf-bg-light);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const SearchPage = {
+    async init() {
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get('q') || '';
+
+        const input = document.getElementById('searchPageInput');
+        if (input) input.value = query;
+
+        if (query) {
+            await this.search();
+        }
+
+        // Search on enter
+        input?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') this.search();
+        });
+    },
+
+    async search() {
+        const query = document.getElementById('searchPageInput')?.value?.trim();
+        const titleEl = document.getElementById('searchPageTitle');
+        const subtitleEl = document.getElementById('searchSubtitle');
+        const loading = document.getElementById('searchLoading');
+        const noResults = document.getElementById('searchNoResults');
+        const results = document.getElementById('searchResults');
+        const popular = document.getElementById('popularSearches');
+
+        if (!query) return;
+
+        // Update URL
+        window.history.replaceState(
+            {},
+            '',
+            `/search/?q=${encodeURIComponent(query)}`
+        );
+        document.title = `Search: "${query}" - Sree Fashions`;
+
+        if (titleEl) titleEl.textContent = `Search Results`;
+        if (subtitleEl) {
+            subtitleEl.textContent = `Searching for "${query}"...`;
+        }
+
+        if (loading) loading.classList.remove('d-none');
+        if (noResults) noResults.classList.add('d-none');
+        if (results) results.innerHTML = '';
+        if (popular) popular.style.display = 'none';
+
+        const data = await SFAPI.get(
+            `/products/search/?q=${encodeURIComponent(query)}`
+        );
+
+        if (loading) loading.classList.add('d-none');
+
+        if (!data.success || !data.products?.length) {
+            if (noResults) {
+                noResults.classList.remove('d-none');
+                const msg = document.getElementById('searchNoResultsMsg');
+                if (msg) {
+                    msg.textContent = `No products found for "${query}". Try different keywords.`;
+                }
+            }
+            if (subtitleEl) subtitleEl.textContent = '';
+            if (popular) popular.style.display = 'block';
+            return;
+        }
+
+        const count = data.count || data.products.length;
+        if (subtitleEl) {
+            subtitleEl.textContent = `${count} product${count !== 1 ? 's' : ''} found for "${query}"`;
+        }
+
+        if (results) {
+            results.innerHTML = data.products.map(p => `
+                <div class="col-6 col-md-4 col-lg-3">
+                    ${SFApp.renderProductCard(p)}
+                </div>
+            `).join('');
+        }
+    },
+};
+
+document.addEventListener('DOMContentLoaded', () => SearchPage.init());
+</script>
+{% endblock %}

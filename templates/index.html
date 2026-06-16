@@ -1,0 +1,635 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sree Fashions - Style Redefined | Shop Men, Women & Kids Fashion{% endblock %}
+
+{% block content %}
+
+<!-- ========== HERO SLIDER ========== -->
+<section class="sf-hero-section">
+    <div class="swiper heroSwiper">
+        <div class="swiper-wrapper">
+
+            <!-- Slide 1 - Men -->
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background: linear-gradient(135deg, #f5f0eb 0%, #ede8e3 100%);">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-6 hero-text-col">
+                                <div class="hero-content animate__animated animate__fadeInLeft">
+                                    <span class="hero-badge">New Collection 2024</span>
+                                    <h1 class="hero-title">
+                                        Redefine Your
+                                        <span class="text-highlight">Style</span>
+                                    </h1>
+                                    <p class="hero-subtitle">
+                                        Discover the latest trends in Men's fashion.
+                                        Premium quality, affordable prices.
+                                    </p>
+                                    <div class="hero-actions">
+                                        <a href="/shop/?gender=men" class="sf-btn-primary me-3">
+                                            Shop Men <i class="bi bi-arrow-right ms-2"></i>
+                                        </a>
+                                        <a href="/shop/" class="sf-btn-outline">
+                                            View All
+                                        </a>
+                                    </div>
+                                    <div class="hero-stats">
+                                        <div class="stat-item">
+                                            <span class="stat-number">5000+</span>
+                                            <span class="stat-label">Products</span>
+                                        </div>
+                                        <div class="stat-divider"></div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">10K+</span>
+                                            <span class="stat-label">Customers</span>
+                                        </div>
+                                        <div class="stat-divider"></div>
+                                        <div class="stat-item">
+                                            <span class="stat-number">4.8★</span>
+                                            <span class="stat-label">Rating</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 hero-image-col">
+                                <div class="hero-image-wrapper animate__animated animate__fadeInRight">
+                                    <!-- HERO IMAGE 1 - CHANGE THIS -->
+                                    <img src="{% static 'images/1.jpg' %}"
+                                        alt="Men's Collection"
+                                        class="hero-img"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                                    <div class="hero-img-placeholder" style="display:none">
+                                        <i class="bi bi-image"></i>
+                                        <span>Hero Image 1</span>
+                                    </div>
+                                    <div class="hero-floating-card card-1">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <span>Premium Quality</span>
+                                    </div>
+                                    <div class="hero-floating-card card-2">
+                                        <i class="bi bi-truck text-success"></i>
+                                        <span>Free Delivery</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 - Women -->
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background: linear-gradient(135deg, #f8f4f0 0%, #f0ebe5 100%);">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center">
+                            <div class="col-lg-6 hero-text-col">
+                                <div class="hero-content">
+                                    <span class="hero-badge hero-badge-pink">Women's Collection</span>
+                                    <h1 class="hero-title">
+                                        Elegance in
+                                        <span class="text-highlight-pink">Every</span>
+                                        Thread
+                                    </h1>
+                                    <p class="hero-subtitle">
+                                        From sarees to western wear, find your
+                                        perfect style statement.
+                                    </p>
+                                    <div class="hero-actions">
+                                        <a href="/shop/?gender=women" class="sf-btn-primary me-3">
+                                            Shop Women <i class="bi bi-arrow-right ms-2"></i>
+                                        </a>
+                                        <a href="/shop/?is_new_arrival=true" class="sf-btn-outline">
+                                            New Arrivals
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 hero-image-col">
+                                <div class="hero-image-wrapper">
+                                    <!-- HERO IMAGE 2 - CHANGE THIS -->
+                                    <img src="{% static 'images/2.jpg' %}"
+                                        alt="Women's Collection"
+                                        class="hero-img"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                                    <div class="hero-img-placeholder" style="display:none">
+                                        <i class="bi bi-image"></i>
+                                        <span>Hero Image 2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 - Flash Sale -->
+            <div class="swiper-slide">
+                <div class="hero-slide hero-flash-slide">
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center justify-content-center text-center">
+                            <div class="col-lg-8">
+                                <div class="hero-content">
+                                    <span class="hero-badge hero-badge-red">
+                                        <i class="bi bi-lightning-fill me-1"></i>
+                                        Flash Sale Live!
+                                    </span>
+                                    <h1 class="hero-title text-white">
+                                        Up to <span class="flash-percent">70% OFF</span>
+                                    </h1>
+                                    <p class="hero-subtitle text-white-50">
+                                        Limited time offer! Grab your favorites before they're gone.
+                                    </p>
+                                    <div class="flash-countdown" id="flashCountdown">
+                                        <div class="countdown-item">
+                                            <span class="countdown-num" id="cHours">00</span>
+                                            <span class="countdown-label">Hours</span>
+                                        </div>
+                                        <div class="countdown-sep">:</div>
+                                        <div class="countdown-item">
+                                            <span class="countdown-num" id="cMinutes">00</span>
+                                            <span class="countdown-label">Mins</span>
+                                        </div>
+                                        <div class="countdown-sep">:</div>
+                                        <div class="countdown-item">
+                                            <span class="countdown-num" id="cSeconds">00</span>
+                                            <span class="countdown-label">Secs</span>
+                                        </div>
+                                    </div>
+                                    <a href="/shop/?is_flash_sale=true" class="sf-btn-white mt-4">
+                                        <i class="bi bi-lightning me-2"></i>
+                                        Shop Flash Sale
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="swiper-pagination hero-pagination"></div>
+        <div class="swiper-button-next hero-next"></div>
+        <div class="swiper-button-prev hero-prev"></div>
+    </div>
+</section>
+
+<!-- ========== CATEGORY CARDS ========== -->
+<section class="sf-section sf-categories-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Collections</span>
+            <h2 class="section-title">Shop By Category</h2>
+            <p class="section-subtitle">Find exactly what you're looking for</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Men Category -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="/shop/?gender=men" class="category-card">
+                    <div class="category-card-image">
+                        <!-- MEN CATEGORY IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/mens-category.jpg' %}"
+                            alt="Men's Fashion"
+                            class="category-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="category-img-placeholder" style="display:none">
+                            <i class="bi bi-person-standing"></i>
+                        </div>
+                        <div class="category-overlay">
+                            <span class="category-shop-btn">Shop Now</span>
+                        </div>
+                    </div>
+                    <div class="category-card-body">
+                        <h5 class="category-name">Men</h5>
+                        <span class="category-count" data-gender="men">Explore Now</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Women Category -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="/shop/?gender=women" class="category-card">
+                    <div class="category-card-image">
+                        <!-- WOMEN CATEGORY IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/womens-category.jpg' %}"
+                            alt="Women's Fashion"
+                            class="category-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="category-img-placeholder" style="display:none">
+                            <i class="bi bi-person-standing-dress"></i>
+                        </div>
+                        <div class="category-overlay">
+                            <span class="category-shop-btn">Shop Now</span>
+                        </div>
+                    </div>
+                    <div class="category-card-body">
+                        <h5 class="category-name">Women</h5>
+                        <span class="category-count" data-gender="women">Explore Now</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Kids Category -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="/shop/?gender=kids" class="category-card">
+                    <div class="category-card-image">
+                        <!-- KIDS CATEGORY IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/kids.jpg' %}"
+                            alt="Kids' Fashion"
+                            class="category-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="category-img-placeholder" style="display:none">
+                            <i class="bi bi-emoji-smile"></i>
+                        </div>
+                        <div class="category-overlay">
+                            <span class="category-shop-btn">Shop Now</span>
+                        </div>
+                    </div>
+                    <div class="category-card-body">
+                        <h5 class="category-name">Kids</h5>
+                        <span class="category-count" data-gender="kids">Explore Now</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Flash Sale -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="/shop/?is_flash_sale=true" class="category-card category-flash">
+                    <div class="category-card-image">
+                        <!-- FLASH SALE IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/flash.jpg' %}"
+                            alt="Flash Sale"
+                            class="category-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="category-img-placeholder flash-bg" style="display:none">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                        </div>
+                        <div class="category-overlay">
+                            <span class="category-shop-btn">Shop Now</span>
+                        </div>
+                    </div>
+                    <div class="category-card-body">
+                        <h5 class="category-name">
+                            <i class="bi bi-lightning-fill text-danger me-1"></i>
+                            Flash Sale
+                        </h5>
+                        <span class="category-count text-danger">Up to 70% OFF</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FEATURED PRODUCTS ========== -->
+<section class="sf-section bg-light-gray">
+    <div class="container">
+        <div class="section-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <span class="section-badge">Handpicked</span>
+                <h2 class="section-title mb-0">Featured Products</h2>
+            </div>
+            <a href="/shop/?is_featured=true" class="sf-link-arrow">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-3 g-md-4" id="featuredProducts">
+            {% for i in "12345678" %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-skeleton">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-text mt-2"></div>
+                    <div class="skeleton skeleton-text-sm mt-1"></div>
+                    <div class="skeleton skeleton-price mt-2"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========== PROMO BANNER ========== -->
+<section class="sf-promo-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="promo-card promo-men">
+                    <div class="promo-content">
+                        <span class="promo-badge">Men's</span>
+                        <h3 class="promo-title">Latest Men's<br>Collection</h3>
+                        <p class="promo-text">Starting from ₹499</p>
+                        <a href="/shop/?gender=men&is_new_arrival=true" class="promo-btn">
+                            Shop Now <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                    <div class="promo-image">
+                        <!-- PROMO MEN IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/promo-1.jpg' %}"
+                            alt="Men's Promo"
+                            class="promo-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="promo-img-placeholder" style="display:none">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="promo-card promo-women">
+                    <div class="promo-content">
+                        <span class="promo-badge">Women's</span>
+                        <h3 class="promo-title">Trendy Women's<br>Collection</h3>
+                        <p class="promo-text">Starting from ₹399</p>
+                        <a href="/shop/?gender=women&is_new_arrival=true" class="promo-btn">
+                            Shop Now <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                    <div class="promo-image">
+                        <!-- PROMO WOMEN IMAGE - CHANGE THIS -->
+                        <img src="{% static 'images/promo-2.jpg' %}"
+                            alt="Women's Promo"
+                            class="promo-img"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="promo-img-placeholder" style="display:none">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== NEW ARRIVALS ========== -->
+<section class="sf-section">
+    <div class="container">
+        <div class="section-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <span class="section-badge">Just In</span>
+                <h2 class="section-title mb-0">New Arrivals</h2>
+            </div>
+            <a href="/shop/?is_new_arrival=true" class="sf-link-arrow">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="product-tabs mb-4">
+            <button class="product-tab active" data-filter="all">All</button>
+            <button class="product-tab" data-filter="men">Men</button>
+            <button class="product-tab" data-filter="women">Women</button>
+            <button class="product-tab" data-filter="kids">Kids</button>
+        </div>
+
+        <div class="row g-3 g-md-4" id="newArrivals">
+            {% for i in "12345678" %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-skeleton">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-text mt-2"></div>
+                    <div class="skeleton skeleton-price mt-2"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========== FLASH SALE ========== -->
+<section class="sf-flash-sale-section">
+    <div class="container">
+        <div class="flash-sale-header">
+            <div class="flash-title-group">
+                <div class="flash-icon-wrapper">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+                <div>
+                    <span class="section-badge-white">Limited Time</span>
+                    <h2 class="section-title text-white mb-0">Flash Sale</h2>
+                </div>
+            </div>
+            <div class="flash-countdown-mini" id="flashCountdownMini">
+                <div class="countdown-mini-item">
+                    <span id="fmHours">00</span>
+                    <small>H</small>
+                </div>
+                <span>:</span>
+                <div class="countdown-mini-item">
+                    <span id="fmMinutes">00</span>
+                    <small>M</small>
+                </div>
+                <span>:</span>
+                <div class="countdown-mini-item">
+                    <span id="fmSeconds">00</span>
+                    <small>S</small>
+                </div>
+            </div>
+            <a href="/shop/?is_flash_sale=true" class="sf-btn-white-outline">
+                View All
+            </a>
+        </div>
+
+        <div class="swiper flashSaleSwiper mt-4">
+            <div class="swiper-wrapper" id="flashSaleProducts">
+                <div class="swiper-slide">
+                    <div class="product-skeleton">
+                        <div class="skeleton skeleton-image"></div>
+                        <div class="skeleton skeleton-text mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next flash-next"></div>
+            <div class="swiper-button-prev flash-prev"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== BEST SELLERS ========== -->
+<section class="sf-section bg-light-gray">
+    <div class="container">
+        <div class="section-header d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <span class="section-badge">Top Picks</span>
+                <h2 class="section-title mb-0">Best Sellers</h2>
+            </div>
+            <a href="/shop/?is_best_seller=true" class="sf-link-arrow">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="swiper bestSellerSwiper">
+            <div class="swiper-wrapper" id="bestSellers">
+                <div class="swiper-slide">
+                    <div class="product-skeleton">
+                        <div class="skeleton skeleton-image"></div>
+                        <div class="skeleton skeleton-text mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="sf-section sf-features-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Our Promise</span>
+            <h2 class="section-title">Why Choose Sree Fashions?</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <h5 class="feature-title">Free Delivery</h5>
+                    <p class="feature-text">On orders above ₹999</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h5 class="feature-title">100% Authentic</h5>
+                    <p class="feature-text">Quality guaranteed</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-arrow-return-left"></i>
+                    </div>
+                    <h5 class="feature-title">Easy Returns</h5>
+                    <p class="feature-text">7-day return policy</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h5 class="feature-title">24/7 Support</h5>
+                    <p class="feature-text">Always here to help</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== RECENTLY VIEWED ========== -->
+<section class="sf-section d-none" id="recentlyViewedSection">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Recently Viewed</h2>
+        </div>
+        <div class="row g-3 g-md-4" id="recentlyViewedProducts"></div>
+    </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="sf-section bg-light-gray sf-testimonials">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge">Reviews</span>
+            <h2 class="section-title">What Our Customers Say</h2>
+        </div>
+        <div class="swiper testimonialSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Amazing quality and fast delivery! Sree Fashions
+                            has become my go-to store for all fashion needs.
+                            Highly recommended!"
+                        </p>
+                        <div class="testimonial-author">
+                            <!-- TESTIMONIAL AVATAR 1 - CHANGE THIS -->
+                            <img src="{% static 'images/testimonial-1.jpg' %}"
+                                alt="Rahul Kumar"
+                                class="testimonial-avatar-img"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="testimonial-avatar" style="display:none">R</div>
+                            <div>
+                                <strong>Rahul Kumar</strong>
+                                <small>Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Great collection of sarees and salwar suits.
+                            The fabric quality is excellent and prices are
+                            very reasonable. Will shop again!"
+                        </p>
+                        <div class="testimonial-author">
+                            <!-- TESTIMONIAL AVATAR 2 - CHANGE THIS -->
+                            <img src="{% static 'images/testimonial-2.jpg' %}"
+                                alt="Priya Sharma"
+                                class="testimonial-avatar-img"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="testimonial-avatar" style="display:none">P</div>
+                            <div>
+                                <strong>Priya Sharma</strong>
+                                <small>Bengaluru</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Bought kids clothes for my daughter. Super cute
+                            designs and very comfortable material. The UPI
+                            payment was super easy too!"
+                        </p>
+                        <div class="testimonial-author">
+                            <!-- TESTIMONIAL AVATAR 3 - CHANGE THIS -->
+                            <img src="{% static 'images/testimonial-3.jpg' %}"
+                                alt="Anita Reddy"
+                                class="testimonial-avatar-img"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="testimonial-avatar" style="display:none">A</div>
+                            <div>
+                                <strong>Anita Reddy</strong>
+                                <small>Chennai</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination testimonial-pagination"></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block newsletter %}{% include 'includes/newsletter.html' %}{% endblock %}

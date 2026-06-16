@@ -1,0 +1,397 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - Sree Fashions{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/checkout.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+
+    <!-- Checkout Header -->
+    <div class="checkout-header">
+        <div class="container">
+            <div class="checkout-header-inner">
+                <a href="/" class="checkout-logo">
+                    <div class="logo-placeholder">
+                        <span class="logo-text">SF</span>
+                    </div>
+                    <span class="brand-name">Sree Fashions</span>
+                </a>
+                <div class="checkout-steps">
+                    <div class="checkout-step active" id="step1Indicator">
+                        <span class="step-num">1</span>
+                        <span class="step-label">Address</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="checkout-step" id="step2Indicator">
+                        <span class="step-num">2</span>
+                        <span class="step-label">Review</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="checkout-step" id="step3Indicator">
+                        <span class="step-num">3</span>
+                        <span class="step-label">Payment</span>
+                    </div>
+                </div>
+                <a href="/cart/" class="checkout-back-link">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row g-4 align-items-start">
+
+            <!-- LEFT: Checkout Steps -->
+            <div class="col-lg-7">
+
+                <!-- STEP 1: Delivery Address -->
+                <div class="checkout-step-panel" id="step1Panel">
+                    <div class="step-panel-header">
+                        <div class="step-panel-num">1</div>
+                        <h5 class="step-panel-title">Delivery Address</h5>
+                    </div>
+
+                    <!-- Saved Addresses -->
+                    <div id="savedAddresses">
+                        <div class="addresses-loading">
+                            <div class="skeleton"
+                                style="height:80px;border-radius:12px;margin-bottom:10px">
+                            </div>
+                            <div class="skeleton"
+                                style="height:80px;border-radius:12px">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add New Address -->
+                    <button class="add-address-toggle"
+                        id="addAddressToggle"
+                        onclick="Checkout.toggleAddressForm()">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add New Address
+                    </button>
+
+                    <!-- New Address Form -->
+                    <div class="new-address-form d-none" id="newAddressForm">
+                        <h6 class="form-section-title">New Delivery Address</h6>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Full Name *</label>
+                                <input type="text" id="addrFullName"
+                                    class="input-sf"
+                                    placeholder="Full name">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">
+                                    Phone Number *
+                                </label>
+                                <input type="tel" id="addrPhone"
+                                    class="input-sf"
+                                    placeholder="+91 XXXXX XXXXX">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-sf">
+                                    Address Line 1 *
+                                </label>
+                                <input type="text" id="addrLine1"
+                                    class="input-sf"
+                                    placeholder="House No, Building, Street">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-sf">
+                                    Address Line 2
+                                </label>
+                                <input type="text" id="addrLine2"
+                                    class="input-sf"
+                                    placeholder="Area, Colony (optional)">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Landmark</label>
+                                <input type="text" id="addrLandmark"
+                                    class="input-sf"
+                                    placeholder="Near landmark (optional)">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">City *</label>
+                                <input type="text" id="addrCity"
+                                    class="input-sf"
+                                    placeholder="City">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">State *</label>
+                                <select id="addrState" class="input-sf">
+                                    <option value="">Select State</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Telangana</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Karnataka</option>
+                                    <option>Maharashtra</option>
+                                    <option>Delhi</option>
+                                    <option>Gujarat</option>
+                                    <option>Rajasthan</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>West Bengal</option>
+                                    <option>Kerala</option>
+                                    <option>Punjab</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Bihar</option>
+                                    <option>Odisha</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">Pincode *</label>
+                                <input type="text" id="addrPincode"
+                                    class="input-sf"
+                                    placeholder="6-digit pincode"
+                                    maxlength="6">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label-sf">
+                                    Address Type
+                                </label>
+                                <div class="address-type-options">
+                                    <label class="addr-type-btn active"
+                                        id="typeHome">
+                                        <input type="radio" name="addrType"
+                                            value="home" checked
+                                            style="display:none">
+                                        <i class="bi bi-house me-1"></i> Home
+                                    </label>
+                                    <label class="addr-type-btn"
+                                        id="typeWork">
+                                        <input type="radio" name="addrType"
+                                            value="work"
+                                            style="display:none">
+                                        <i class="bi bi-briefcase me-1"></i>
+                                        Work
+                                    </label>
+                                    <label class="addr-type-btn"
+                                        id="typeOther">
+                                        <input type="radio" name="addrType"
+                                            value="other"
+                                            style="display:none">
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        Other
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="checkbox-sf">
+                                    <input type="checkbox"
+                                        id="addrDefault" checked>
+                                    <span>Set as default address</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-actions mt-4">
+                            <button class="sf-btn-primary"
+                                onclick="Checkout.saveAddress()">
+                                Save & Use This Address
+                            </button>
+                            <button class="btn-cancel"
+                                onclick="Checkout.toggleAddressForm()">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="step-action">
+                        <button class="sf-btn-primary"
+                            id="continueToStep2"
+                            onclick="Checkout.goToStep(2)">
+                            Continue to Review
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Order Review -->
+                <div class="checkout-step-panel d-none" id="step2Panel">
+                    <div class="step-panel-header">
+                        <div class="step-panel-num">2</div>
+                        <h5 class="step-panel-title">Review Your Order</h5>
+                        <button class="step-edit-btn"
+                            onclick="Checkout.goToStep(1)">
+                            <i class="bi bi-pencil me-1"></i> Edit
+                        </button>
+                    </div>
+
+                    <!-- Selected Address Preview -->
+                    <div class="selected-address-preview"
+                        id="selectedAddressPreview">
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="review-items" id="reviewItems"></div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-method-section">
+                        <h6 style="font-size:0.95rem;font-weight:700;color:var(--sf-primary);
+                            margin-bottom:16px;display:flex;align-items:center;gap:8px">
+                            <i class="bi bi-credit-card"></i>
+                            Select Payment Method
+                        </h6>
+
+                        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+
+                            <!-- UPI Payment Option -->
+                            <div class="pay-method-item active" id="payUPI"
+                                onclick="Checkout.selectPaymentMethod('upi')">
+                                <input type="radio" name="paymentMethod" value="upi" checked
+                                    style="position:absolute;opacity:0">
+                                <div class="pay-radio"></div>
+                                <div class="pay-icon" style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <div class="pay-info">
+                                    <div class="pay-name">
+                                        UPI Payment
+                                        <span class="pay-badge-rec">Recommended</span>
+                                    </div>
+                                    <div class="pay-desc">
+                                        Pay via GPay, PhonePe, Paytm, BHIM
+                                    </div>
+                                </div>
+                                <div class="pay-extra">
+                                    <span style="color:#10b981;font-size:0.78rem;font-weight:700">
+                                        No Extra Charges
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- COD Payment Option -->
+                            <div class="pay-method-item" id="payCOD"
+                                onclick="Checkout.selectPaymentMethod('cod')">
+                                <input type="radio" name="paymentMethod" value="cod"
+                                    style="position:absolute;opacity:0">
+                                <div class="pay-radio"></div>
+                                <div class="pay-icon" style="background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%)">
+                                    <i class="bi bi-cash-stack"></i>
+                                </div>
+                                <div class="pay-info">
+                                    <div class="pay-name">
+                                        Cash on Delivery (COD)
+                                    </div>
+                                    <div class="pay-desc">
+                                        Pay with cash when order is delivered
+                                    </div>
+                                </div>
+                                <div class="pay-extra">
+                                    <span style="color:#f59e0b;font-size:0.78rem;font-weight:700">
+                                        +₹50 charge
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COD Info Box -->
+                        <div class="cod-info-box" id="codInfoBox" style="display:none">
+                            <i class="bi bi-info-circle"></i>
+                            <div>
+                                <strong>Cash on Delivery Information:</strong>
+                                <ul style="margin:6px 0 0 16px;font-size:0.82rem;padding:0">
+                                    <li>Additional ₹50 COD handling charge</li>
+                                    <li>Pay with cash to delivery executive</li>
+                                    <li>Please keep exact change ready</li>
+                                    <li>Available for orders ₹200 - ₹10,000</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Note -->
+                    <div class="order-note-section">
+                        <label class="form-label-sf">
+                            Order Note (Optional)
+                        </label>
+                        <textarea id="orderNote"
+                            class="input-sf"
+                            placeholder="Any special instructions..."
+                            rows="3"
+                            style="resize:vertical">
+                        </textarea>
+                    </div>
+
+                    <div class="step-action">
+                        <button class="sf-btn-primary"
+                            onclick="Checkout.placeOrder()">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Place Order & Pay via UPI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Order Summary -->
+            <div class="col-lg-5">
+                <div class="checkout-summary-card sticky-top"
+                    style="top: calc(var(--navbar-height) + 20px)">
+
+                    <h5 class="summary-card-title">Order Summary</h5>
+
+                    <!-- Items Preview -->
+                    <div class="checkout-items-preview"
+                        id="checkoutItemsPreview">
+                        <div class="skeleton"
+                            style="height:60px;border-radius:8px;
+                                   margin-bottom:8px">
+                        </div>
+                        <div class="skeleton"
+                            style="height:60px;border-radius:8px">
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="checkout-price-breakdown">
+                        <div class="co-summary-line">
+                            <span>Subtotal</span>
+                            <span id="coSubtotal">₹0</span>
+                        </div>
+                        <div class="co-summary-line d-none"
+                            id="coDiscountLine">
+                            <span class="text-success">Discount</span>
+                            <span class="text-success"
+                                id="coDiscount">-₹0</span>
+                        </div>
+                        <div class="co-summary-line">
+                            <span>Shipping</span>
+                            <span id="coShipping">₹99</span>
+                        </div>
+                        <div class="co-summary-line co-total-line">
+                            <span>Total Amount</span>
+                            <span id="coTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- UPI Info -->
+                    <div class="upi-info-box">
+                        <div class="upi-info-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <div>
+                            <strong>Pay via UPI after placing order</strong>
+                            <p>
+                                You'll receive UPI QR code & ID
+                                after checkout
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/checkout.js' %}"></script>
+{% endblock %}

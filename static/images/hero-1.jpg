@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+        width="1200" height="600"
+        viewBox="0 0 1200 600">
+      <rect width="1200" height="600" fill="#f5f0eb"/>
+      <text x="600" y="300"
+        font-family="Arial, sans-serif"
+        font-size="40"
+        fill="#999"
+        text-anchor="middle"
+        dominant-baseline="middle">
+        Hero Image 1 - Men
+      </text>
+    </svg>

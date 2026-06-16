@@ -1,0 +1,157 @@
+# ============================================================
+# SREE FASHIONS - Git Ignore
+# ============================================================
+
+# ==================== PYTHON ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==================== VIRTUAL ENVIRONMENT ====================
+venv/
+env/
+ENV/
+.venv/
+.env.bak
+
+# ==================== DJANGO ====================
+*.log
+*.pot
+*.pyc
+*.pyo
+*.mo
+*.db
+*.sqlite3
+*.sqlite3-journal
+local_settings.py
+
+# Django specific
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static_collected/
+
+# ==================== ENVIRONMENT VARIABLES ====================
+.env
+.env.local
+.env.production
+.env.development
+.env.staging
+*.env
+
+# ==================== IDE & EDITORS ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# ==================== OPERATING SYSTEM ====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==================== LOGS ====================
+*.log
+logs/
+*.log.*
+
+# ==================== DJANGO MIGRATIONS (Optional) ====================
+# Uncomment if you don't want to push migrations
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# ==================== TESTING ====================
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+htmlcov/
+.tox/
+
+# ==================== JUPYTER ====================
+.ipynb_checkpoints
+
+# ==================== NODE (if any) ====================
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+.npm/
+.yarn/
+
+# ==================== DOCUMENTATION ====================
+docs/_build/
+
+# ==================== BACKUP FILES ====================
+*.bak
+*.backup
+*.swp
+*~
+
+# ==================== PROJECT SPECIFIC ====================
+# Don't push test scripts
+test_email.py
+test_email_send.py
+test_sms.py
+test_admin.py
+debug_orders.py
+debug_orders_check.py
+check_everything.py
+verify_project.py
+final_fix.py
+fix_urls.py
+create_files.py
+create_models.py
+create_templates.py
+create_placeholders.py
+create_mega_images.py
+create_image_folders.py
+add_blog_posts.py
+add_flash_sale.py
+add_variants_to_new.py
+
+# Don't push uploaded media
+media/users/
+media/payments/screenshots/
+
+# ==================== CLOUDS ====================
+.firebase/
+firebase-debug.log
+
+# ==================== SECRETS ====================
+secret_key.txt
+credentials.json
+service-account.json

@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Compare Products - Sree Fashions{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <div class="shop-header-content">
+            <div>
+                <h1 class="shop-page-title">
+                    <i class="bi bi-layout-split me-2"></i>
+                    Compare Products
+                </h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb sf-breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active">Compare</li>
+                    </ol>
+                </nav>
+            </div>
+            <button class="sf-btn-outline" onclick="ComparePage.clearAll()">
+                <i class="bi bi-x-circle me-2"></i>Clear All
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+
+    <!-- Empty State -->
+    <div class="d-none text-center py-5" id="compareEmpty">
+        <div style="font-size:4rem;color:var(--sf-border);margin-bottom:20px">
+            <i class="bi bi-layout-split"></i>
+        </div>
+        <h4 style="font-family:var(--font-display);color:var(--sf-primary)">
+            No Products to Compare
+        </h4>
+        <p style="color:var(--sf-text-muted);margin-bottom:24px">
+            Add products to compare by clicking the compare icon on product cards.
+        </p>
+        <a href="/shop/" class="sf-btn-primary">
+            <i class="bi bi-bag me-2"></i>Browse Products
+        </a>
+    </div>
+
+    <!-- Compare Table -->
+    <div id="compareContent">
+        <div class="compare-table-wrapper">
+            <table class="compare-table" id="compareTable">
+                <thead>
+                    <tr id="compareProductsRow">
+                        <th class="compare-label-col">Feature</th>
+                    </tr>
+                </thead>
+                <tbody id="compareTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.compare-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--sf-border);
+    border-radius: var(--radius-md);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sf-border);
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.875rem;
+}
+
+.compare-table th:first-child,
+.compare-table td:first-child {
+    text-align: left;
+    background: var(--sf-bg-gray);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sf-text-muted);
+    width: 160px;
+    white-space: nowrap;
+}
+
+.compare-product-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 200px;
+}
+
+.compare-product-img {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--sf-border);
+}
+
+.compare-product-name {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--sf-primary);
+    text-align: center;
+    max-width: 180px;
+}
+
+.compare-remove-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sf-danger);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.compare-check {
+    color: var(--sf-success);
+    font-size: 1.1rem;
+}
+
+.compare-cross {
+    color: var(--sf-danger);
+    font-size: 1.1rem;
+}
+
+.compare-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sf-primary);
+}
+
+.compare-original-price {
+    font-size: 0.8rem;
+    color: var(--sf-text-muted);
+    text-decoration: line-through;
+}
+
+.compare-discount {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sf-success);
+    background: #ecfdf5;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.compare-add-cart-btn {
+    padding: 8px 16px;
+    background: var(--sf-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.compare-add-cart-btn:hover {
+    background: var(--sf-accent);
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const ComparePage = {
+    products: [],
+
+    init() {
+        const stored = localStorage.getItem('sf_compare');
+        if (stored) {
+            try {
+                this.products = JSON.parse(stored);
+            } catch { this.products = []; }
+        }
+        this.render();
+    },
+
+    async render() {
+        const empty = document.getElementById('compareEmpty');
+        const content = document.getElementById('compareContent');
+
+        if (!this.products.length) {
+            empty?.classList.remove('d-none');
+            if (content) content.style.display = 'none';
+            return;
+        }
+
+        empty?.classList.add('d-none');
+        if (content) content.style.display = 'block';
+
+        // Fetch product details
+        const productDetails = await Promise.all(
+            this.products.map(slug => SFAPI.get(`/products/${slug}/`))
+        );
+
+        const products = productDetails
+            .filter(d => d.success)
+            .map(d => d.product);
+
+        if (!products.length) {
+            empty?.classList.remove('d-none');
+            if (content) content.style.display = 'none';
+            return;
+        }
+
+        this.buildTable(products);
+    },
+
+    buildTable(products) {
+        const headerRow = document.getElementById('compareProductsRow');
+        const tbody = document.getElementById('compareTableBody');
+
+        if (!headerRow || !tbody) return;
+
+        // Header with product images
+        headerRow.innerHTML = '<th class="compare-label-col">Feature</th>' +
+            products.map(p => `
+                <th>
+                    <div class="compare-product-header">
+                        <button class="compare-remove-btn"
+                            onclick="ComparePage.remove('${p.slug}')">
+                            <i class="bi bi-x"></i>
+                        </button>
+                        <img src="${p.thumbnail}"
+                            class="compare-product-img"
+                            alt="${p.name}"
+                            onerror="this.src='/static/images/product-placeholder.png'">
+                        <a href="/product/${p.slug}/"
+                            class="compare-product-name">
+                            ${p.name}
+                        </a>
+                    </div>
+                </th>
+            `).join('');
+
+        // Table rows
+        const rows = [
+            {
+                label: 'Price',
+                render: (p) => `
+                    <div class="compare-price">
+                        ₹${parseFloat(p.effective_price).toFixed(0)}
+                    </div>
+                    ${p.discount_price ? `
+                        <div class="compare-original-price">
+                            ₹${parseFloat(p.price).toFixed(0)}
+                        </div>
+                        <div class="compare-discount">
+                            ${p.discount_percentage}% OFF
+                        </div>
+                    ` : ''}
+                `
+            },
+            {
+                label: 'Rating',
+                render: (p) => p.review_count > 0 ? `
+                    <div style="display:flex;align-items:center;
+                        justify-content:center;gap:4px">
+                        <span style="color:#f59e0b;font-size:0.9rem">
+                            ${'★'.repeat(Math.round(p.average_rating))}
+                        </span>
+                        <span style="font-size:0.8rem;font-weight:700">
+                            ${p.average_rating}
+                        </span>
+                    </div>
+                    <div style="font-size:0.72rem;color:var(--sf-text-muted)">
+                        ${p.review_count} reviews
+                    </div>
+                ` : '<span style="color:var(--sf-text-muted)">No reviews</span>'
+            },
+            {
+                label: 'Category',
+                render: (p) => p.category_detail?.name || '-'
+            },
+            {
+                label: 'Gender',
+                render: (p) => `<span style="text-transform:capitalize">${p.gender}</span>`
+            },
+            {
+                label: 'Brand',
+                render: (p) => p.brand || '-'
+            },
+            {
+                label: 'Material',
+                render: (p) => p.material || '-'
+            },
+            {
+                label: 'Availability',
+                render: (p) => p.is_in_stock
+                    ? '<span class="compare-check"><i class="bi bi-check-circle-fill"></i> In Stock</span>'
+                    : '<span class="compare-cross"><i class="bi bi-x-circle-fill"></i> Out of Stock</span>'
+            },
+            {
+                label: 'New Arrival',
+                render: (p) => p.is_new_arrival
+                    ? '<span class="compare-check"><i class="bi bi-check-circle-fill"></i></span>'
+                    : '<span class="compare-cross"><i class="bi bi-x-circle-fill"></i></span>'
+            },
+            {
+                label: 'Best Seller',
+                render: (p) => p.is_best_seller
+                    ? '<span class="compare-check"><i class="bi bi-check-circle-fill"></i></span>'
+                    : '<span class="compare-cross"><i class="bi bi-x-circle-fill"></i></span>'
+            },
+            {
+                label: 'Add to Cart',
+                render: (p) => p.is_in_stock ? `
+                    <button class="compare-add-cart-btn"
+                        onclick="SFCart.quickAdd('${p.id}', '${p.slug}')">
+                        <i class="bi bi-bag-plus me-1"></i>Add to Cart
+                    </button>
+                ` : '<span style="color:var(--sf-text-muted);font-size:0.8rem">Unavailable</span>'
+            },
+        ];
+
+        tbody.innerHTML = rows.map(row => `
+            <tr>
+                <td class="compare-label-col">${row.label}</td>
+                ${products.map(p => `<td>${row.render(p)}</td>`).join('')}
+            </tr>
+        `).join('');
+    },
+
+    remove(slug) {
+        this.products = this.products.filter(s => s !== slug);
+        localStorage.setItem('sf_compare', JSON.stringify(this.products));
+        this.render();
+        SFApp.showToast('Product removed from comparison', 'info');
+    },
+
+    clearAll() {
+        this.products = [];
+        localStorage.removeItem('sf_compare');
+        this.render();
+        SFApp.showToast('Comparison cleared', 'info');
+    },
+};
+
+// Add product to compare (called from product cards)
+window.addToCompare = function(slug, name) {
+    const stored = localStorage.getItem('sf_compare');
+    let compareList = [];
+    try { compareList = JSON.parse(stored) || []; } catch { compareList = []; }
+
+    if (compareList.includes(slug)) {
+        SFApp.showToast('Already in comparison list', 'info');
+        return;
+    }
+
+    if (compareList.length >= 4) {
+        SFApp.showToast('Maximum 4 products can be compared', 'warning');
+        return;
+    }
+
+    compareList.push(slug);
+    localStorage.setItem('sf_compare', JSON.stringify(compareList));
+    SFApp.showToast(`${name} added to compare!`, 'success');
+
+    // Update compare badge
+    const badge = document.getElementById('compareBadge');
+    if (badge) {
+        badge.textContent = compareList.length;
+        badge.classList.toggle('d-none', compareList.length === 0);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => ComparePage.init());
+</script>
+{% endblock %}

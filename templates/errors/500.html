@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}500 - Server Error | Sree Fashions{% endblock %}
+{% block newsletter %}{% endblock %}
+{% block content %}
+<div style="min-height:70vh;display:flex;align-items:center;
+    justify-content:center;padding:40px 20px;text-align:center">
+    <div style="max-width:500px">
+        <div style="font-size:8rem;font-weight:900;
+            color:var(--sf-border);line-height:1;
+            font-family:var(--font-display)">500</div>
+        <h2 style="font-family:var(--font-display);font-size:1.8rem;
+            font-weight:700;color:var(--sf-primary);margin:20px 0 12px">
+            Server Error
+        </h2>
+        <p style="color:var(--sf-text-muted);font-size:0.95rem;
+            margin-bottom:32px">
+            Something went wrong. We are working to fix it.
+            Please try again in a few minutes.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;
+            flex-wrap:wrap">
+            <a href="/" class="sf-btn-primary">
+                <i class="bi bi-house me-2"></i>Go Home
+            </a>
+            <button onclick="window.location.reload()"
+                class="sf-btn-outline">
+                <i class="bi bi-arrow-clockwise me-2"></i>Try Again
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

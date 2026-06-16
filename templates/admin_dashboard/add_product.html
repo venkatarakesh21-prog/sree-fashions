@@ -1,0 +1,201 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Add Product - Sree Fashions Admin{% endblock %}
+{% block page_title %}Add New Product{% endblock %}
+{% block nav_add_product %}active{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left: Product Form -->
+    <div class="col-lg-8">
+
+        <!-- Basic Info -->
+        <div class="admin-card">
+            <div class="admin-card-title">Basic Information</div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="admin-label">Product Name *</label>
+                    <input type="text" id="productName" class="admin-input" placeholder="Enter product name">
+                </div>
+                <div class="col-12">
+                    <label class="admin-label">Short Description</label>
+                    <input type="text" id="productShortDesc" class="admin-input" placeholder="Brief description (max 500 chars)">
+                </div>
+                <div class="col-12">
+                    <label class="admin-label">Full Description *</label>
+                    <textarea id="productDesc" class="admin-input" rows="6" placeholder="Detailed product description..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="admin-card">
+            <div class="admin-card-title">Pricing</div>
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <label class="admin-label">Original Price (₹) *</label>
+                    <input type="number" id="productPrice" class="admin-input" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="col-sm-4">
+                    <label class="admin-label">Discount Price (₹)</label>
+                    <input type="number" id="productDiscountPrice" class="admin-input" placeholder="0.00" min="0" step="0.01">
+                </div>
+                <div class="col-sm-4">
+                    <label class="admin-label">Tax %</label>
+                    <input type="number" id="productTax" class="admin-input" placeholder="0" min="0" max="100">
+                </div>
+            </div>
+        </div>
+
+        <!-- Images -->
+        <div class="admin-card">
+            <div class="admin-card-title">Product Images</div>
+            <div class="image-upload-box" id="imageUploadBox" onclick="document.getElementById('productImagesInput').click()">
+                <i class="bi bi-cloud-upload"></i>
+                <p><strong>Click to upload images</strong></p>
+                <p>PNG, JPG, WEBP (max 5MB each). First image will be primary.</p>
+                <input type="file" id="productImagesInput" multiple accept="image/*" style="display:none" onchange="AddProduct.previewImages(this)">
+            </div>
+            <div class="row g-2 mt-3" id="imagesPreviewGrid"></div>
+        </div>
+
+        <!-- Variants -->
+        <div class="admin-card">
+            <div class="admin-card-title">
+                <span>
+                    Product Variants
+                    <span style="font-size:0.7rem;color:var(--admin-danger);font-weight:600;margin-left:8px">
+                        * Required for "In Stock" status
+                    </span>
+                </span>
+                <button class="admin-btn admin-btn-primary admin-btn-sm"
+                    onclick="AddProduct.addVariant()">
+                    <i class="bi bi-plus me-1"></i>Add Variant
+                </button>
+            </div>
+
+            <div class="admin-alert admin-alert-warning" style="margin-bottom:14px;font-size:0.8rem">
+                <i class="bi bi-info-circle"></i>
+                <div>
+                    <strong>Important:</strong> Add at least one variant with stock,
+                    otherwise the product will show "Out of Stock".
+                    Each variant needs SKU and Stock quantity.
+                </div>
+            </div>
+
+            <div id="variantsList">
+                <div class="text-muted" style="font-size:0.85rem;padding:12px 0;text-align:center;
+                    border:2px dashed var(--admin-border);border-radius:8px">
+                    <i class="bi bi-tags" style="font-size:1.5rem;display:block;
+                        margin-bottom:6px;opacity:0.4"></i>
+                    No variants added. Click "Add Variant" button to add size & color options.
+                </div>
+            </div>
+
+            <div class="mt-3" style="background:var(--admin-bg);padding:12px;
+                border-radius:8px;font-size:0.78rem;color:var(--admin-text-muted)">
+                <strong>💡 Quick Tips:</strong>
+                <ul style="margin:6px 0 0 18px;padding:0">
+                    <li>For T-shirts: Add variants like S, M, L with different colors</li>
+                    <li>For Sarees: Add one variant with color, leave size as "Free Size"</li>
+                    <li>SKU format: <code>SF-PRODUCT-SIZE-COLOR</code> (e.g., SF-SHIRT-M-BLU)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Settings -->
+    <div class="col-lg-4">
+
+        <!-- Publish -->
+        <div class="admin-card">
+            <div class="admin-card-title">Publish</div>
+            <div class="d-flex flex-column gap-3">
+                <button class="admin-btn admin-btn-primary w-100" onclick="AddProduct.saveProduct()">
+                    <i class="bi bi-check-circle me-2"></i>Save Product
+                </button>
+                <button class="admin-btn admin-btn-outline w-100" onclick="window.location.href='/admin-panel/products/'">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Organization -->
+        <div class="admin-card">
+            <div class="admin-card-title">Organization</div>
+            <div class="d-flex flex-column gap-3">
+                <div>
+                    <label class="admin-label">Category *</label>
+                    <select id="productCategory" class="admin-input admin-select">
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="admin-label">Gender *</label>
+                    <select id="productGender" class="admin-input admin-select">
+                        <option value="men">Men</option>
+                        <option value="women">Women</option>
+                        <option value="kids">Kids</option>
+                        <option value="unisex">Unisex</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="admin-label">Brand</label>
+                    <input type="text" id="productBrand" class="admin-input" placeholder="Brand name">
+                </div>
+                <div>
+                    <label class="admin-label">Material</label>
+                    <input type="text" id="productMaterial" class="admin-input" placeholder="e.g. Cotton, Silk...">
+                </div>
+                <div>
+                    <label class="admin-label">Tags (comma separated)</label>
+                    <input type="text" id="productTags" class="admin-input" placeholder="casual, summer, trending">
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Flags -->
+        <div class="admin-card">
+            <div class="admin-card-title">Product Flags</div>
+            <div class="d-flex flex-column gap-3">
+                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                    <input type="checkbox" id="flagActive" checked style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span style="font-size:0.875rem;font-weight:500">Active (Visible in Store)</span>
+                </label>
+                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                    <input type="checkbox" id="flagFeatured" style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span style="font-size:0.875rem;font-weight:500">Featured Product</span>
+                </label>
+                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                    <input type="checkbox" id="flagNewArrival" checked style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span style="font-size:0.875rem;font-weight:500">New Arrival</span>
+                </label>
+                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                    <input type="checkbox" id="flagBestSeller" style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span style="font-size:0.875rem;font-weight:500">Best Seller</span>
+                </label>
+                <label class="d-flex align-items-center gap-2" style="cursor:pointer">
+                    <input type="checkbox" id="flagFlashSale" style="width:16px;height:16px;accent-color:var(--admin-primary)">
+                    <span style="font-size:0.875rem;font-weight:500">Flash Sale</span>
+                </label>
+                <div id="flashSaleDateWrapper" style="display:none">
+                    <label class="admin-label">Flash Sale End Date</label>
+                    <input type="datetime-local" id="flashSaleEnd" class="admin-input">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => AddProduct.init());
+document.getElementById('flagFlashSale')?.addEventListener('change', function() {
+    const wrapper = document.getElementById('flashSaleDateWrapper');
+    if (wrapper) wrapper.style.display = this.checked ? 'block' : 'none';
+});
+</script>
+{% endblock %}

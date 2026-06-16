@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shipping Policy - Sree Fashions{% endblock %}
+
+{% block content %}
+<div class="shop-page-header">
+    <div class="container">
+        <h1 class="shop-page-title">Shipping Policy</h1>
+    </div>
+</div>
+
+<section class="sf-section">
+    <div class="container" style="max-width:800px">
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">Fast Delivery</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">5-7 business days</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-gift"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">Free Shipping</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">On orders above ₹999</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">Pan India</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">Delivery across India</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size:2.5rem;color:var(--sf-accent);margin-bottom:12px">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h6 style="font-weight:700;color:var(--sf-primary)">Safe Packaging</h6>
+                <p style="font-size:0.82rem;color:var(--sf-text-muted)">Secure & neat packaging</p>
+            </div>
+        </div>
+
+        <div style="font-size:0.9rem;color:var(--sf-text-secondary);line-height:1.9">
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">Delivery Timeline</h4>
+            <div style="background:var(--sf-bg-gray);border-radius:12px;padding:20px;margin-bottom:24px">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--sf-border)">
+                    <span>Order Placed</span>
+                    <span style="font-weight:700">Day 0</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--sf-border)">
+                    <span>Payment Verified</span>
+                    <span style="font-weight:700">Day 0-1</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--sf-border)">
+                    <span>Order Processing</span>
+                    <span style="font-weight:700">Day 1-2</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--sf-border)">
+                    <span>Shipped</span>
+                    <span style="font-weight:700">Day 2-3</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
+                    <span>Delivered</span>
+                    <span style="font-weight:700;color:var(--sf-success)">Day 5-7</span>
+                </div>
+            </div>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">Shipping Charges</h4>
+            <ul style="padding-left:20px;margin-bottom:20px">
+                <li>Orders above ₹999 → <strong>FREE Shipping</strong></li>
+                <li>Orders below ₹999 → <strong>₹99 shipping charge</strong></li>
+            </ul>
+
+            <h4 style="font-family:var(--font-display);color:var(--sf-primary);margin-bottom:12px">Delivery Coverage</h4>
+            <p>We deliver to all major cities and towns across India including Hyderabad, Bengaluru, Mumbai, Delhi, Chennai, Kolkata, Pune, and more.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

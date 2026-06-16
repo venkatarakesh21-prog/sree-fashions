@@ -1,0 +1,80 @@
+{% extends 'admin_dashboard/base_admin.html' %}
+{% load static %}
+
+{% block title %}Reviews - Sree Fashions Admin{% endblock %}
+{% block page_title %}Manage Reviews{% endblock %}
+{% block nav_reviews %}active{% endblock %}
+
+{% block content %}
+
+<div class="admin-filter-bar">
+    <select class="admin-input admin-select" id="reviewStatusFilter" style="width:160px" onchange="AdminReviews.load()">
+        <option value="">All Reviews</option>
+        <option value="pending">Pending Approval</option>
+        <option value="approved">Approved</option>
+    </select>
+</div>
+
+<div class="admin-table-card">
+    <div class="admin-table-header">
+        <div class="admin-table-title">
+            <i class="bi bi-star"></i>Product Reviews
+        </div>
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Verified Purchase</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="reviewsTableBody">
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="spinner-border spinner-border-sm me-2"></div>
+                        Loading reviews...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const AdminReviews = {
+    async init() {
+        AdminSidebar.init();
+        await this.load();
+    },
+
+    async load() {
+        const tbody = document.getElementById('reviewsTableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-5 text-muted">
+                    <i class="bi bi-star" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:0.3"></i>
+                    Reviews management available via Django Admin.<br>
+                    <a href="/admin/reviews/review/" class="admin-btn admin-btn-primary admin-btn-sm mt-3" style="display:inline-flex">
+                        <i class="bi bi-shield-lock me-1"></i>Manage in Django Admin
+                    </a>
+                </td>
+            </tr>
+        `;
+    },
+};
+
+document.addEventListener('DOMContentLoaded', () => AdminReviews.init());
+</script>
+{% endblock %}
